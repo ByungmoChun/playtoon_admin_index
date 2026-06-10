@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>플레이툰 어드민 문서 통합 인덱스 · V1.3.0</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" rel="stylesheet">
+<style>
+:root{
+  --red:#DC3545; --maroon:#6B1F1F; --maroon-d:#4E1616;
+  --lav:#A99DE4; --lav-soft:#EEEBFA; --lav-d:#8273C9;
+  --coral:#FB923C; --coral-soft:#FFEDD5; --coral-d:#9A3412;
+  --gold:#FACC15;
+  --ink:#1A1417; --ink-2:#544A4D; --ink-3:#8A8084;
+  --line:#E7E2E4; --bg:#FAF8F9; --surf:#FFFFFF; --surf-2:#F6F3F5;
+  --font:"Pretendard Variable",-apple-system,system-ui,sans-serif;
+  --mono:"SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.top{height:58px;flex:none;background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px;padding:0 22px}
+.top .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--coral),var(--maroon));display:grid;place-items:center;font-weight:800;font-size:15px}
+.top .ttl{font-weight:800;letter-spacing:-.02em;font-size:15.5px}
+.top .ttl small{display:block;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.6);line-height:1}
+.top .ver{font-size:11px;font-weight:700;background:var(--coral);padding:3px 9px;border-radius:999px}
+.top .sp{flex:1}
+.top .hint{font-size:11.5px;color:rgba(255,255,255,.55)}
+.body{flex:1;display:grid;grid-template-columns:300px 1fr;min-height:0}
+.side{background:var(--surf);border-right:1px solid var(--line);padding:18px 14px;overflow-y:auto}
+.side h6{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;margin:6px 8px 10px}
+.navitem{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border-radius:10px;cursor:pointer;text-decoration:none;margin-bottom:6px;border:1px solid transparent;transition:.14s}
+.navitem:hover{background:var(--surf-2)}
+.navitem.on{background:var(--coral-soft);border-color:var(--coral)}
+.navitem .ix{width:22px;height:22px;border-radius:6px;background:var(--surf-2);color:var(--ink-3);font-size:11px;font-weight:800;display:grid;place-items:center;flex:none;margin-top:1px}
+.navitem.on .ix{background:var(--coral);color:#fff}
+.navitem .meta{display:flex;flex-direction:column;gap:2px}
+.navitem .tt{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3}
+.navitem .vv{font-size:11px;color:var(--ink-3);line-height:1.4}
+.side .grp{margin-top:18px}
+.side .doclink{display:block;font-size:11.5px;color:var(--lav-d);text-decoration:none;padding:6px 12px;font-weight:600}
+.side .doclink:hover{text-decoration:underline}
+.view{position:relative;background:var(--bg);min-height:0;display:flex;flex-direction:column}
+.viewbar{height:42px;flex:none;border-bottom:1px solid var(--line);background:var(--surf);display:flex;align-items:center;gap:12px;padding:0 16px}
+.viewbar .cur{font-size:13px;font-weight:700}
+.viewbar .cur span{color:var(--ink-3);font-weight:500;margin-left:8px}
+.viewbar .sp{flex:1}
+.viewbar .open{font-size:12px;font-weight:700;color:var(--coral-d);background:var(--coral-soft);border:none;padding:6px 13px;border-radius:7px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.viewbar .open:hover{background:#FCDDBE}
+.frames{flex:1;position:relative;min-height:0}
+.frame{position:absolute;inset:0;width:100%;height:100%;border:none;background:#fff}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">P</div>
+  <div class="ttl">플레이툰 어드민 문서 통합 인덱스<small>IA V1.3.0 · 어드민 작가/위임 SB</small></div>
+  <span class="ver">V1.3.0</span>
+  <div class="sp"></div>
+  <div class="hint">좌측에서 문서를 선택하세요 · 단일 파일(외부 의존 없음)</div>
+</div>
+<div class="body">
+  <nav class="side">
+    <h6>어드민 문서 3종</h6>
+    <a class="navitem on" data-key="ia">
+      <span class="ix">1</span>
+      <span class="meta"><span class="tt">통합 정보 구조 (IA)</span><span class="vv">V1.3.0 · 작가 도구 통합 IA — 워크스페이스·어드민·에디터 정의서</span></span>
+    </a>
+<a class="navitem" data-key="n1">
+      <span class="ix">2</span>
+      <span class="meta"><span class="tt">N-1 어드민 작가 작업 SB</span><span class="vv">V1.0.0 · 작품 등록 → 회차 업로드 → 가격 제안 → 검수 제출</span></span>
+    </a>
+<a class="navitem" data-key="n2">
+      <span class="ix">3</span>
+      <span class="meta"><span class="tt">N-2 어드민 위임 관리 SB</span><span class="vv">V1.0.0 · 위임 발급·회수·대리 작업 · 6대 원칙</span></span>
+    </a>
+
+    <div class="grp">
+      <h6>관련 (별도 파일)</h6>
+      <span class="doclink">· N-3a 코인 게이트 (독자 측) — 별도</span>
+    </div>
+  </nav>
+  <section class="view">
+    <div class="viewbar">
+      <div class="cur" id="cur">통합 정보 구조 (IA) <span>V1.3.0</span></div>
+      <div class="sp"></div>
+      <button class="open" id="openbtn">↗ 새 탭에서 열기</button>
+    </div>
+    <div class="frames" id="frames">
+      <iframe class="frame" id="fr_ia" title="통합 정보 구조 (IA)" srcdoc="<!DOCTYPE html>
+<html lang=&quot;ko&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<title>플레이툰 작가 도구 통합 정보 구조 (IA) · V1.3.0</title>
+<meta name=&quot;viewport&quot; content=&quot;width=1280&quot;>
+<link href=&quot;https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css&quot; rel=&quot;stylesheet&quot;>
+<style>
+:root {
+  --brand-red: #DC3545;
+  --brand-red-dark: #B82838;
+  --brand-red-soft: #FCE7E9;
+  --maroon: #6B1F1F;
+  --lavender: #A99DE4;
+  --lavender-dark: #8E80D3;
+  --lavender-soft: #EEEBF9;
+  --yellow: #FACC15;
+  --yellow-soft: #FFFBE6;
+  --success: #10B981;
+  --success-soft: #D1FAE5;
+  --warn: #F59E0B;
+  --warn-soft: #FEF3C7;
+  --error: #EF4444;
+  --error-soft: #FEE2E2;
+  --info: #3B82F6;
+  --info-soft: #DBEAFE;
+  --coral: #FB923C;
+  --coral-soft: #FFEDD5;
+  --text: #111827;
+  --text-sub: #6B7280;
+  --text-muted: #9CA3AF;
+  --bg: #FFFFFF;
+  --bg-soft: #F8F9FA;
+  --bg-softer: #F3F4F6;
+  --border: #E5E7EB;
+  --border-soft: #F3F4F6;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif;
+  background: var(--bg-soft);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.alert-banner {
+  background: #1F1F1F;
+  color: white;
+  padding: 10px 24px;
+  text-align: center;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.alert-banner .pill {
+  background: var(--brand-red);
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.alert-banner .cta {
+  background: white;
+  color: var(--text);
+  padding: 4px 12px;
+  border-radius: var(--r-sm);
+  font-size: 12px;
+  font-weight: 700;
+}
+.doc-header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 28px 48px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.doc-header .logo { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.doc-header .title { font-size: 18px; font-weight: 600; }
+.doc-header .meta { margin-left: auto; display: flex; gap: 16px; font-size: 12px; color: var(--text-sub); }
+.doc-header .meta strong { color: var(--text); font-weight: 600; }
+.layout { display: grid; grid-template-columns: 240px 1fr; max-width: 1680px; margin: 0 auto; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  background: white;
+  border-right: 1px solid var(--border);
+  padding: 24px 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.sidebar h3 {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  padding: 0 24px 8px;
+  margin-top: 20px;
+}
+.sidebar h3:first-of-type { margin-top: 0; }
+.sidebar a {
+  display: block;
+  padding: 7px 24px 7px 36px;
+  font-size: 13px;
+  color: var(--text-sub);
+  text-decoration: none;
+  position: relative;
+}
+.sidebar a:hover { background: var(--bg-soft); color: var(--text); }
+.sidebar a.active {
+  color: var(--brand-red);
+  font-weight: 600;
+  background: var(--brand-red-soft);
+}
+.sidebar a.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--brand-red);
+}
+.sidebar a .num {
+  display: inline-block;
+  width: 28px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-left: -22px;
+}
+.sidebar a.active .num { color: var(--brand-red); }
+.main { padding: 32px 48px 80px; max-width: 1340px; }
+.chapter-divider {
+  margin: 48px 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--text);
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+.chapter-divider:first-of-type { margin-top: 0; }
+.chapter-divider .num {
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.chapter-divider .title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.chapter-divider .sub {
+  font-size: 13px;
+  color: var(--text-sub);
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+}
+.section-intro {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+.section-intro h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.section-intro p { color: var(--text-sub); font-size: 13px; line-height: 1.7; }
+.section-intro .pills { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-soft);
+  color: var(--text-sub);
+}
+.pill.red { background: var(--brand-red-soft); color: var(--brand-red-dark); }
+.pill.lavender { background: var(--lavender-soft); color: var(--lavender-dark); }
+.pill.green { background: var(--success-soft); color: #065F46; }
+.pill.coral { background: var(--coral-soft); color: #9A3412; }
+.pill.maroon { background: var(--brand-red-soft); color: var(--maroon); }
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.card-header {
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.card-header .badge {
+  background: var(--brand-red);
+  color: white;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  font-family: 'JetBrains Mono', monospace;
+}
+.card-header .badge.lavender { background: var(--lavender); }
+.card-header .badge.maroon { background: var(--maroon); }
+.card-header .badge.dark { background: var(--text); }
+.card-header .badge.coral { background: var(--coral); }
+.card-header .name { font-size: 15px; font-weight: 700; }
+.card-header .ko { font-size: 13px; color: var(--text-sub); }
+.card-header .source { margin-left: auto; font-size: 11px; color: var(--text-muted); }
+.card-body { padding: 20px 22px; }
+.card-body p { font-size: 13px; color: var(--text-sub); line-height: 1.7; margin-bottom: 12px; }
+.card-body p:last-child { margin-bottom: 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin: 8px 0;
+}
+table th {
+  text-align: left;
+  background: var(--bg-soft);
+  color: var(--text);
+  padding: 8px 10px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+}
+table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  color: var(--text-sub);
+  font-size: 12px;
+  line-height: 1.5;
+}
+table td.col {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: var(--text);
+}
+table .y { color: var(--success); font-weight: 700; text-align: center; }
+table .n { color: var(--text-muted); text-align: center; }
+table .mv { color: var(--brand-red); font-weight: 700; text-align: center; }
+table .new-mark {
+  background: var(--brand-red);
+  color: white;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+ul.list, ol.list {
+  font-size: 13px;
+  color: var(--text-sub);
+  padding-left: 20px;
+  line-height: 1.8;
+}
+ul.list li, ol.list li { margin: 4px 0; }
+ul.list code, ol.list code {
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--brand-red-dark);
+}
+
+.ia-tree {
+  background: var(--bg-softer);
+  padding: 20px 24px;
+  border-radius: var(--r-md);
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 11px;
+  line-height: 1.7;
+  white-space: pre;
+  overflow-x: auto;
+  color: var(--text);
+}
+.ia-tree .new { color: var(--brand-red); font-weight: 700; }
+.ia-tree .keep { color: var(--text-muted); }
+.ia-tree .head { color: var(--maroon); font-weight: 700; }
+.ia-tree .move { color: var(--lavender-dark); font-weight: 700; }
+
+.callout {
+  border-left: 3px solid var(--brand-red);
+  background: var(--brand-red-soft);
+  padding: 12px 16px;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  margin: 12px 0;
+  font-size: 12px;
+  color: var(--text);
+}
+.callout.lavender { border-color: var(--lavender); background: var(--lavender-soft); }
+.callout.green { border-color: var(--success); background: var(--success-soft); }
+.callout.coral { border-color: var(--coral); background: var(--coral-soft); }
+.callout.maroon { border-color: var(--maroon); background: #FCE7E9; }
+
+.flowbar { display:flex; align-items:stretch; gap:0; margin:14px 0; flex-wrap:wrap; }
+.flowbar .b { flex:1; min-width:120px; border:1px solid var(--border); border-radius:var(--r-md); padding:12px 14px; background:var(--bg-soft); }
+.flowbar .b.red { border-color:var(--brand-red); background:var(--brand-red-soft); }
+.flowbar .b.lav { border-color:var(--lavender); background:var(--lavender-soft); }
+.flowbar .b.coral { border-color:var(--coral); background:var(--coral-soft); }
+.flowbar .b .h { font-size:13px; font-weight:700; color:var(--text); }
+.flowbar .b .d { font-size:11px; color:var(--text-sub); margin-top:3px; }
+.flowbar .ar { align-self:center; color:var(--text-muted); font-size:18px; padding:0 8px; }
+
+.doc-footer {
+  background: var(--text);
+  color: white;
+  padding: 24px 48px;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.9;
+}
+.doc-footer strong { color: var(--brand-red); margin-right: 4px; }
+.doc-footer .meta-line { margin-top: 6px; font-size: 11px; opacity: 0.65; }
+</style>
+</head>
+<body>
+
+<div class=&quot;alert-banner&quot;>
+  <span class=&quot;pill&quot;>IA</span>
+  <span>작가 도구 통합 정보 구조 정의서 — 워크스페이스 · 어드민 · 에디터</span>
+  <span class=&quot;cta&quot;>V1.3.0</span>
+</div>
+
+<header class=&quot;doc-header&quot;>
+  <div class=&quot;logo&quot;>PlayToon</div>
+  <div class=&quot;title&quot;>작가 도구 통합 정보 구조 (IA)</div>
+  <div class=&quot;meta&quot;>
+    <span><strong>workspace · admin · editor</strong></span>
+    <span><strong>2026.06.10</strong></span>
+    <span>개발TF · 디자인팀 전달용</span>
+  </div>
+</header>
+
+<div class=&quot;layout&quot;>
+
+<nav class=&quot;sidebar&quot;>
+  <h3>문서 안내</h3>
+  <a href=&quot;#info&quot; class=&quot;active&quot;><span class=&quot;num&quot;>@</span>문서 정보</a>
+
+  <h3>본문 7장</h3>
+  <a href=&quot;#ch1&quot;><span class=&quot;num&quot;>1</span>시스템 개요 · 2-Web</a>
+  <a href=&quot;#ch2&quot;><span class=&quot;num&quot;>2</span>워크스페이스 IA</a>
+  <a href=&quot;#ch3&quot;><span class=&quot;num&quot;>3</span>어드민 IA</a>
+  <a href=&quot;#ch4&quot;><span class=&quot;num&quot;>4</span>어드민 작가 작업 흐름</a>
+  <a href=&quot;#ch5&quot;><span class=&quot;num&quot;>5</span>권한 매트릭스</a>
+  <a href=&quot;#ch6&quot;><span class=&quot;num&quot;>6</span>시스템 연동 흐름</a>
+  <a href=&quot;#ch7&quot;><span class=&quot;num&quot;>7</span>다음 단계</a>
+
+  <h3>부록</h3>
+  <a href=&quot;#appx&quot;><span class=&quot;num&quot;>A</span>변경 이력</a>
+</nav>
+
+<main class=&quot;main&quot;>
+
+<!-- ─── 문서 정보 ─── -->
+<section class=&quot;section-intro&quot; id=&quot;info&quot;>
+  <h2>작가 도구 통합 IA 정의서 (V1.3.0)</h2>
+  <p>플레이툰 작가 도구는 <strong>에디터</strong>(제작) · <strong>워크스페이스</strong>(제작 환경·팀 협업) · <strong>어드민</strong>(작품 운영)의 세 표면으로 구성된다. 본 문서는 워크스페이스와 어드민의 정보 구조, 그리고 작가가 작품을 운영하는 전 과정을 정의한다. 이 문서 하나로 구현에 필요한 화면 구조·권한·데이터 흐름을 모두 담는다.</p>
+  <div class=&quot;pills&quot;>
+    <span class=&quot;pill red&quot;>V1.3.0 · 2026.06.10</span>
+    <span class=&quot;pill lavender&quot;>어드민 계정 role 자동 분기</span>
+    <span class=&quot;pill green&quot;>2-Web 역할 분리</span>
+    <span class=&quot;pill coral&quot;>개발TF · 디자인팀 전달용</span>
+  </div>
+</section>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge dark&quot;>@</span>
+    <span class=&quot;name&quot;>이 문서를 읽는 법</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+    <p>1~3장은 세 표면의 역할과 각 표면의 메뉴 구조(IA)를 정의한다. 4장은 작가가 어드민에서 작품을 운영하는 실제 흐름, 5장은 권한 모델, 6장은 표면 간 데이터 책임 분담이다. 구현 착수에 필요한 모든 정의는 본문에 있으며, 이 결정에 이르기까지의 과거 버전 변경 맥락은 <strong>부록 A</strong>에 별도로 정리했다(구현에는 불필요).</p>
+  </div>
+</div>
+
+
+<!-- ─── 1장 ─── -->
+<div class=&quot;chapter-divider&quot; id=&quot;ch1&quot;>
+  <span class=&quot;num&quot;>1</span>
+  <span class=&quot;title&quot;>시스템 개요 — 2-Web 역할</span>
+  <span class=&quot;sub&quot;>제작 · 운영</span>
+</div>
+
+<section class=&quot;section-intro&quot;>
+  <h2>&quot;만들기&quot;와 &quot;운영하기&quot;의 분리</h2>
+  <p>작가는 에디터로 작품을 제작하고, 그 결과물을 어드민에서 운영(업로드·검수·가격·정산)한다. 워크스페이스는 제작에 필요한 환경 세팅과 팀 협업을 담당한다. 세 표면의 책임이 명확히 갈린다.</p>
+</section>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge&quot;>1-1</span>
+    <span class=&quot;name&quot;>3개 표면의 역할</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+    <div class=&quot;flowbar&quot;>
+      <div class=&quot;b lav&quot;><div class=&quot;h&quot;>에디터</div><div class=&quot;d&quot;>제작·연출·게이트 심기<br>product_id 발행</div></div>
+      <div class=&quot;ar&quot;>→</div>
+      <div class=&quot;b&quot;><div class=&quot;h&quot;>워크스페이스</div><div class=&quot;d&quot;>제작 환경·팀 협업<br>(만들기 위한 도구)</div></div>
+      <div class=&quot;ar&quot;>→</div>
+      <div class=&quot;b red&quot;><div class=&quot;h&quot;>어드민</div><div class=&quot;d&quot;>업로드·검수·가격·정산·위임<br>(운영하기 위한 도구)</div></div>
+    </div>
+    <table style=&quot;margin-top:12px;&quot;>
+      <tr><th style=&quot;width:16%&quot;>표면</th><th style=&quot;width:38%&quot;>책임</th><th>도메인</th></tr>
+      <tr><td class=&quot;col&quot;>에디터</td><td>제작, 게이트 위치·분기·연출, product_id 발행</td><td>editor.playtoon.io</td></tr>
+      <tr><td class=&quot;col&quot;>워크스페이스</td><td>제작 환경 세팅, 팀·멤버 협업, 에셋, 구독, 에디터 진입</td><td>workspace.playtoon.io</td></tr>
+      <tr><td class=&quot;col&quot;>어드민</td><td>작품 운영 전반 — 업로드·검수·가격·정산·위임. role 자동 분기</td><td>admin.playtoon.io</td></tr>
+    </table>
+    <div class=&quot;callout coral&quot; style=&quot;margin-top:12px;&quot;>
+      <strong>&quot;파트너 어드민&quot;은 별도 앱이 아니다.</strong> 운영·개인·CP가 같은 어드민에 로그인하고, 계정 role에 따라 보이는 화면이 자동으로 갈린다. 개인 작가도 어드민에서 자기 작품을 운영한다.
+    </div>
+  </div>
+</div>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge&quot;>1-2</span>
+    <span class=&quot;name&quot;>설계 3대 원칙</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+    <table>
+      <tr><th style=&quot;width:25%&quot;>원칙</th><th>설명</th></tr>
+      <tr><td class=&quot;col&quot;>원칙 1<br><span style=&quot;color:var(--brand-red);font-weight:700;&quot;>운영 일원화</span></td><td>작품 생성·메타·업로드·게이트 가격·검수·정산·위임 발급 — 작가의 모든 운영 작업은 어드민 한 곳에서 완결한다. 작품은 에디터 저장 즉시 플랫폼 DB에 적재되므로, 운영은 그 DB를 다루는 어드민에서 처리한다.</td></tr>
+      <tr><td class=&quot;col&quot;>원칙 2<br><span style=&quot;color:var(--brand-red);font-weight:700;&quot;>제작 ↔ 운영 분리</span></td><td>워크스페이스는 &quot;만들기 위한 도구&quot;(제작 환경·팀 협업), 어드민은 &quot;운영하기 위한 도구&quot;. 두 도구의 책임이 칼같이 갈린다.</td></tr>
+      <tr><td class=&quot;col&quot;>원칙 3<br><span style=&quot;color:var(--brand-red);font-weight:700;&quot;>role 자동 분기 + Author 불변</span></td><td>어드민 로그인 시 계정 role(운영/개인 author/CP author/CP accounting/CP master)로 화면 자동 분기. 단 작품의 author는 팀장 고정(P-4).</td></tr>
+    </table>
+  </div>
+</div>
+
+
+<!-- ─── 2장 ─── -->
+<div class=&quot;chapter-divider&quot; id=&quot;ch2&quot;>
+  <span class=&quot;num&quot;>2</span>
+  <span class=&quot;title&quot;>워크스페이스 IA</span>
+  <span class=&quot;sub&quot;>제작 환경 허브</span>
+</div>
+
+<section class=&quot;section-intro&quot;>
+  <h2>워크스페이스의 구성</h2>
+  <p>워크스페이스는 제작 환경과 팀 협업을 담당한다. 작품 운영(업로드·검수·가격·위임)은 어드민에서 처리하므로, 워크스페이스에는 포함되지 않는다.</p>
+</section>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge&quot;>2-1</span>
+    <span class=&quot;name&quot;>워크스페이스 IA 다이어그램</span>
+    <span class=&quot;source&quot;>텍스트 트리</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+<div class=&quot;ia-tree&quot;><span class=&quot;head&quot;>workspace.playtoon.io</span>  <span class=&quot;keep&quot;>— 만들기 위한 도구</span>
+│
+├── ① 로그인·인증 <span class=&quot;keep&quot;>(어드민과 SSO 공유)</span>
+│
+├── ② 대시보드
+│   ├── 프로젝트 썸네일 그리드
+│   ├── 최근 작업 내역
+│   └── 빠른 실행 (에디터 진입)
+│
+├── ③ 프로젝트 관리 <span class=&quot;keep&quot;>(제작 파일 중심)</span>
+│   ├── 프로젝트 목록
+│   ├── 신규 프로젝트 생성 (제작 시작 · 빈 캔버스)
+│   ├── 프로젝트 상세 (메타·복제·삭제)
+│   └── 버전 관리 (Auto-save · 스냅샷)
+│
+├── ④ 에셋 라이브러리
+│   └── 팀 공용 / 개인 · 6개 카테고리
+│
+├── ⑤ 팀·멤버 관리
+│   ├── 멤버 목록·권한 조회
+│   ├── 멤버 초대 (4-role)
+│   └── 멤버 관리 (권한 변경·내보내기)
+│
+├── ⑥ 요금제·결제 <span class=&quot;keep&quot;>(SaaS 구독)</span>
+│
+├── ⑦ 워크스페이스 설정 <span class=&quot;keep&quot;>(제작 환경)</span>
+│
+└── ⑧ <span class=&quot;head&quot;>외부 진입</span> — 에디터 (editor.playtoon.io)
+    └── Access Token + project.json + Handshake</div>
+  </div>
+</div>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge&quot;>2-2</span>
+    <span class=&quot;name&quot;>워크스페이스 범위 경계</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+    <p>워크스페이스는 제작과 협업까지만 책임진다. 다음 작업은 어드민에서 처리한다 — 작품 등록·회차 업로드·게시 설정, 게이트/본편 가격, 검수 제출·상태 추적·반려·예약 공개·발행 이력, 위임 발급·회수·대리 발행. 신규 프로젝트 생성은 워크스페이스에 있으나 &quot;제작 시작&quot;(빈 캔버스) 의미이며, 발행을 전제로 한 작품 등록·운영과는 별개다.</p>
+    <div class=&quot;callout lavender&quot; style=&quot;margin-top:8px;&quot;>
+      <strong>L1 메이커 협업 권한</strong>(Owner·Editor·Commenter·Viewer)은 워크스페이스의 팀·멤버 관리에서 부여된다. 이는 제작 협업 권한이며, 작품 운영 권한(L2 위임·L3 AUTHOR)과는 레이어가 다르다 (5장 참조).
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── 3장 ─── -->
+<div class=&quot;chapter-divider&quot; id=&quot;ch3&quot;>
+  <span class=&quot;num&quot;>3</span>
+  <span class=&quot;title&quot;>어드민 IA</span>
+  <span class=&quot;sub&quot;>role 자동 분기</span>
+</div>
+
+<section class=&quot;section-intro&quot;>
+  <h2>단일 어드민, 계정 role로 분기</h2>
+  <p>운영·개인 작가·CP가 같은 어드민(admin.playtoon.io)에 로그인하고, 계정 role에 따라 메뉴와 데이터 범위가 자동으로 갈린다. 작가의 업로드·검수·가격·정산·위임이 모두 여기서 일어난다.</p>
+</section>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge coral&quot;>3-1</span>
+    <span class=&quot;name&quot;>어드민 IA 다이어그램</span>
+    <span class=&quot;source&quot;>텍스트 트리</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+<div class=&quot;ia-tree&quot;><span class=&quot;head&quot;>admin.playtoon.io</span>  <span class=&quot;keep&quot;>— 운영하기 위한 도구 (role 자동 분기)</span>
+│
+├── ⓐ 로그인 → <span class=&quot;new&quot;>role 판별</span> (운영 / 개인 author / CP author / CP accounting / CP master)
+│
+├── ① 작품·회차 관리
+│   ├── 작품(Series) 등록·메타
+│   ├── 회차(Episodes) 업로드·게시 설정
+│   ├── 원고·미디어(Media_Files) 관리
+│   └── 게이트 상품 가격 (Interactive_Elements.price_cash · 작가 희망가)
+│
+├── ② 검수·발행
+│   ├── 검수 제출 (6-Step)
+│   ├── 검수 상태 추적 (5상태)
+│   ├── 반려 사유·재제출
+│   ├── 가격 최종 조정 <span class=&quot;new&quot;>(운영이 희망가 → 확정가)</span>
+│   ├── 예약 공개 설정
+│   └── 발행 이력·버전 비교
+│
+├── ③ 위임 관리
+│   ├── 위임 발급 (6대 원칙 P-1~P-6)
+│   ├── 위임 목록·연장·회수
+│   └── 대리 발행 (위임받은 작품)
+│
+├── ④ 정산·계약
+│   ├── 정산 리포트 (Settlement_Reports)
+│   ├── 계약·RS·MG (Contracts)
+│   └── 세금계산서·지급
+│
+├── ⑤ 운영 도구 <span class=&quot;keep&quot;>(운영 role 전용)</span>
+│   ├── CS 통합 (환불·재화 조정)
+│   ├── 통계·매출 대시보드
+│   └── 배너·프로모션
+│
+└── ⑥ 시스템 <span class=&quot;keep&quot;>(권한·로그)</span>
+    └── 액션 로그 · 권한 그룹</div>
+  </div>
+</div>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge coral&quot;>3-2</span>
+    <span class=&quot;name&quot;>role별 보이는 영역</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+    <table>
+      <tr><th>영역</th><th style=&quot;text-align:center;&quot;>개인 author</th><th style=&quot;text-align:center;&quot;>CP author</th><th style=&quot;text-align:center;&quot;>CP accounting</th><th style=&quot;text-align:center;&quot;>CP master</th><th style=&quot;text-align:center;&quot;>운영</th></tr>
+      <tr><td>작품·회차 관리</td><td class=&quot;y&quot;>●</td><td class=&quot;y&quot;>●</td><td class=&quot;n&quot;>×</td><td class=&quot;y&quot;>●*</td><td class=&quot;y&quot;>●</td></tr>
+      <tr><td>검수 제출</td><td class=&quot;y&quot;>●</td><td class=&quot;y&quot;>●</td><td class=&quot;n&quot;>×</td><td class=&quot;n&quot;>위임/정책</td><td class=&quot;n&quot;>×</td></tr>
+      <tr><td>가격 희망가 입력</td><td class=&quot;y&quot;>●</td><td class=&quot;y&quot;>●</td><td class=&quot;n&quot;>×</td><td class=&quot;y&quot;>●</td><td class=&quot;n&quot;>×</td></tr>
+      <tr><td>가격 최종 확정</td><td class=&quot;n&quot;>×</td><td class=&quot;n&quot;>×</td><td class=&quot;n&quot;>×</td><td class=&quot;n&quot;>×</td><td class=&quot;y&quot;>● (검수 시)</td></tr>
+      <tr><td>위임 발급</td><td>본인 팀</td><td>본인 팀</td><td class=&quot;n&quot;>×</td><td class=&quot;y&quot;>회사 전체</td><td class=&quot;n&quot;>×</td></tr>
+      <tr><td>정산·계약</td><td>본인 조회</td><td>본인 조회</td><td class=&quot;y&quot;>●</td><td class=&quot;y&quot;>●</td><td class=&quot;y&quot;>●</td></tr>
+      <tr><td>CS·통계·프로모션</td><td class=&quot;n&quot;>×</td><td class=&quot;n&quot;>×</td><td class=&quot;n&quot;>×</td><td class=&quot;n&quot;>×</td><td class=&quot;y&quot;>●</td></tr>
+    </table>
+    <p style=&quot;font-size:11px;color:var(--text-muted);margin-top:8px;&quot;>* CP master의 작품 직접 편집은 권장 X (관제 목적). ** L3 AUTHOR 역할(계정 시스템 V1.1.0)과 정합.</p>
+  </div>
+</div>
+
+
+<!-- ─── 4장 ─── -->
+<div class=&quot;chapter-divider&quot; id=&quot;ch4&quot;>
+  <span class=&quot;num&quot;>4</span>
+  <span class=&quot;title&quot;>어드민 작가 작업 흐름</span>
+  <span class=&quot;sub&quot;>업로드 → 검수</span>
+</div>
+
+<section class=&quot;section-intro&quot;>
+  <h2>작가가 어드민에서 끝내는 흐름</h2>
+  <p>에디터에서 제작이 끝나면, 작가는 어드민에서 작품을 등록·업로드하고 가격 희망가를 입력한 뒤 검수를 제출한다. 가격은 검수 단계에서 운영이 최종 확정한다. 위임받은 팀원도 동일 어드민에서 작업한다.</p>
+</section>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge coral&quot;>4-1</span>
+    <span class=&quot;name&quot;>어드민 작가 작업 6-Step</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+    <div class=&quot;flowbar&quot;>
+      <div class=&quot;b coral&quot;><div class=&quot;h&quot;>1 작품 등록</div><div class=&quot;d&quot;>Series · author 고정</div></div>
+      <div class=&quot;ar&quot;>→</div>
+      <div class=&quot;b coral&quot;><div class=&quot;h&quot;>2 회차 업로드</div><div class=&quot;d&quot;>Episodes · Media</div></div>
+      <div class=&quot;ar&quot;>→</div>
+      <div class=&quot;b coral&quot;><div class=&quot;h&quot;>3 가격 제안</div><div class=&quot;d&quot;>희망가 입력</div></div>
+      <div class=&quot;ar&quot;>→</div>
+      <div class=&quot;b coral&quot;><div class=&quot;h&quot;>4 검수 제출</div><div class=&quot;d&quot;>5상태 진입</div></div>
+    </div>
+    <table style=&quot;margin-top:12px;&quot;>
+      <tr><th>Step</th><th>화면</th><th>DB</th><th>비고</th></tr>
+      <tr><td class=&quot;col&quot;>1</td><td>작품 등록·메타</td><td>Series</td><td>author = 팀장 고정 (P-4)</td></tr>
+      <tr><td class=&quot;col&quot;>2</td><td>회차 업로드·게시</td><td>Episodes · Media_Files</td><td>에디터 product_id 동기화 · 본편 가격은 작가 <strong>희망가</strong> 입력</td></tr>
+      <tr><td class=&quot;col&quot;>3</td><td>게이트 가격 제안</td><td>Interactive_Elements.price_cash</td><td>상품 ID별 희망가·문구·묶음·첫구매 (제안값)</td></tr>
+      <tr><td class=&quot;col&quot;>4</td><td>검수 제출 → 운영 조정</td><td>review_status → REVIEW</td><td>6-Step 모달 (위임 시 4단계 권한 확인) · <strong>운영이 본편/게이트 가격 최종 판단·수정</strong></td></tr>
+      <tr><td class=&quot;col&quot;>5</td><td>예약 공개</td><td>publish_at</td><td>승인 후</td></tr>
+      <tr><td class=&quot;col&quot;>6</td><td>정산 연동</td><td>Transaction → Settlement</td><td>net 추출 → RS 분배</td></tr>
+    </table>
+    <div class=&quot;callout coral&quot; style=&quot;margin-top:12px;&quot;>
+      에디터가 발행한 <code style=&quot;background:white;padding:2px 6px;border-radius:3px;&quot;>product_id</code>는 가격 없이 플랫폼 DB에 적재되어 있다. 어드민에서 가격을 부여하면 비로소 독자에게 판매 가능한 상품이 된다.
+    </div>
+    <div class=&quot;callout maroon&quot; style=&quot;margin-top:12px;&quot;>
+      <strong>가격 결정 = 2단계 (제안 → 확정).</strong> 회차 본편 가격과 게이트 상품 가격 모두, 작가가 어드민에서 <strong>희망가를 입력</strong>하면 그 값은 &quot;제안&quot;으로 기록된다. 이후 <strong>검수 프로세스에서 운영이 최종 판단하여 조정·확정</strong>한다. 가격 주도권은 운영에 있되, 작가 의견은 제안값으로 보존되어 검수자가 참고한다. 운영이 가격을 수정하면 변경 이력(제안가 → 확정가)이 Audit Log에 남는다.
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── 5장 ─── -->
+<div class=&quot;chapter-divider&quot; id=&quot;ch5&quot;>
+  <span class=&quot;num&quot;>5</span>
+  <span class=&quot;title&quot;>권한 매트릭스</span>
+  <span class=&quot;sub&quot;>3개 레이어</span>
+</div>
+
+<section class=&quot;section-intro&quot;>
+  <h2>3개 권한 레이어</h2>
+  <p>L1 메이커 협업(워크스페이스에서 부여) · L2 발행 권한 위임(어드민에서 발급·사용) · L3 AUTHOR 역할(어드민 분기 기준). 한 사용자가 여러 레이어의 권한을 동시에 가질 수 있다.</p>
+</section>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge&quot;>5-1</span>
+    <span class=&quot;name&quot;>3개 권한 레이어</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+    <table>
+      <tr><th>레이어</th><th>권한 종류</th><th>발급처</th><th style=&quot;text-align:center;&quot;>실행 위치</th></tr>
+      <tr><td class=&quot;col&quot; style=&quot;color:var(--brand-red);&quot;><strong>L1</strong> 메이커 협업</td><td>Owner·Editor·Commenter·Viewer</td><td>팀장 (멤버 관리)</td><td>워크스페이스</td></tr>
+      <tr><td class=&quot;col&quot; style=&quot;color:var(--lavender-dark);&quot;><strong>L2</strong> 발행 권한 위임</td><td>검수 제출·예약 공개·발행 이력</td><td>어드민</td><td>어드민</td></tr>
+      <tr><td class=&quot;col&quot; style=&quot;color:var(--maroon);&quot;><strong>L3</strong> AUTHOR 역할</td><td>author / accounting / master</td><td>CP 가입·어드민 직권</td><td>어드민 (role 분기 기준)</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge lavender&quot;>5-2</span>
+    <span class=&quot;name&quot;>위임 6대 원칙</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+    <table>
+      <tr><th style=&quot;width:25%&quot;>원칙</th><th>내용</th></tr>
+      <tr><td class=&quot;col&quot;>P-1 토큰형 권한</td><td>시한·범위 있는 토큰. 발급·회수·만료 명확. 발급·사용 모두 어드민.</td></tr>
+      <tr><td class=&quot;col&quot;>P-2 발급자 제한</td><td>팀장 본인 또는 CP 마스터.</td></tr>
+      <tr><td class=&quot;col&quot;>P-3 수령자 제한</td><td>같은 팀 active 멤버.</td></tr>
+      <tr><td class=&quot;col&quot;>P-4 Author 불변</td><td>위임 업로드여도 작품의 author는 팀장 고정.</td></tr>
+      <tr><td class=&quot;col&quot;>P-5 이력 추적</td><td>모든 위임 이벤트 Audit Log 영구 보존.</td></tr>
+      <tr><td class=&quot;col&quot;>P-6 액션 범위 명시</td><td>submit_review / schedule_publish / edit_publish_history 액션별.</td></tr>
+    </table>
+    <div class=&quot;callout maroon&quot; style=&quot;margin-top:12px;&quot;>
+      <strong>D-3 외부 비공개.</strong> 대리 업로드 사실은 독자에게 비공개. 어드민·팀 내부에서는 author/uploader 분리 표시, 플랫폼 독자 뷰에는 author만 노출.
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── 6장 ─── -->
+<div class=&quot;chapter-divider&quot; id=&quot;ch6&quot;>
+  <span class=&quot;num&quot;>6</span>
+  <span class=&quot;title&quot;>시스템 연동 흐름</span>
+  <span class=&quot;sub&quot;>Source of Truth</span>
+</div>
+
+<section class=&quot;section-intro&quot;>
+  <h2>표면 간 책임 분담</h2>
+  <p>워크스페이스는 제작 파일·팀·구독의 원본, 어드민은 운영 데이터 전부의 원본이다. 동일 데이터를 여러 표면이 보여줄 때 어디가 원본인지 명확히 한다.</p>
+</section>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge&quot;>6-1</span>
+    <span class=&quot;name&quot;>데이터 흐름 · Source of Truth</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+    <table>
+      <tr><th>데이터</th><th>Source of Truth</th><th>워크스페이스</th><th>어드민</th></tr>
+      <tr><td>제작 파일 (project.json·에셋)</td><td>S3 + DB</td><td>● 원본 (제작)</td><td>조회 (검수)</td></tr>
+      <tr><td>작품·회차 (Series·Episodes)</td><td>플랫폼 DB</td><td>제작 시 생성</td><td>● 운영 원본 (업로드·게시)</td></tr>
+      <tr><td>가격 (본편·게이트 price_cash)</td><td>어드민 (운영 확정)</td><td class=&quot;n&quot;>×</td><td>● 원본 · 작가 제안 → 운영 확정</td></tr>
+      <tr><td>검수 상태</td><td>어드민</td><td class=&quot;n&quot;>×</td><td>● 원본</td></tr>
+      <tr><td>위임 (DELEGATION)</td><td>어드민</td><td class=&quot;n&quot;>×</td><td>● 원본 (발급·사용)</td></tr>
+      <tr><td>매출·정산</td><td>어드민</td><td class=&quot;n&quot;>×</td><td>● 원본</td></tr>
+      <tr><td>팀·멤버·구독</td><td>워크스페이스</td><td>● 원본</td><td>조회 (role 판별)</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge&quot;>6-2</span>
+    <span class=&quot;name&quot;>에디터 → 어드민 핸드오프 시퀀스</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+    <ol class=&quot;list&quot;>
+      <li>워크스페이스: 작가가 에디터 진입 → 제작 → product_id 발행</li>
+      <li>에디터: 저장 시 플랫폼 DB에 Series·Episodes·Interactive_Elements 적재 (가격 NULL)</li>
+      <li>어드민: 작가가 로그인 → role 판별 → 작품·회차 관리 진입</li>
+      <li>어드민: 메타·게시 설정 + 가격 희망가 입력 (제안값으로 기록)</li>
+      <li>어드민: 검수 제출 → 운영이 가격 최종 조정·확정 → review_status REVIEW → 검수 큐</li>
+      <li>어드민: 승인 → 예약 공개 → 플랫폼 노출 → 정산 파이프 연동</li>
+    </ol>
+    <div class=&quot;callout green&quot; style=&quot;margin-top:12px;&quot;>
+      작가는 &quot;에디터에서 만들고 → 어드민에서 운영&quot;의 2-표면 흐름만 거친다. 같은 데이터를 두 곳에서 입력하는 이중 작업이 없다.
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── 7장 ─── -->
+<div class=&quot;chapter-divider&quot; id=&quot;ch7&quot;>
+  <span class=&quot;num&quot;>7</span>
+  <span class=&quot;title&quot;>다음 단계</span>
+  <span class=&quot;sub&quot;>정책 결정 · 후속 작업</span>
+</div>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge&quot;>7-1</span>
+    <span class=&quot;name&quot;>정책 결정 항목</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+    <table>
+      <tr><th>#</th><th>항목</th><th>현재 안</th></tr>
+      <tr><td class=&quot;col&quot;>E-1</td><td>개인 작가에게 어드민 UI 노출 범위</td><td>role별 경량 뷰 — 개인은 작품·검수·가격만</td></tr>
+      <tr><td class=&quot;col&quot;>E-2</td><td>워크스페이스↔어드민 통합 SSO 진입</td><td>단일 계정 · 표면 전환 시 토큰 공유</td></tr>
+      <tr><td class=&quot;col&quot;>E-3</td><td>위임 발급 알림 동선</td><td>어드민 인앱 + 이메일</td></tr>
+      <tr><td class=&quot;col&quot;>E-4</td><td>가격 결정 주체</td><td><span style=&quot;color:var(--success);font-weight:700;&quot;>확정</span> — 작가 희망가 → 검수 시 운영 최종 조정</td></tr>
+      <tr><td class=&quot;col&quot;>E-5</td><td>대시보드 할 일 알림 위치</td><td>반려·위임·예약 모두 어드민</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge green&quot;>7-2</span>
+    <span class=&quot;name&quot;>후속 작업</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+    <table>
+      <tr><th>순위</th><th>작업</th><th>상태</th></tr>
+      <tr><td class=&quot;col&quot;>N-1</td><td>어드민 작가 작업 SB (작품 등록·회차 업로드·가격 제안·검수 제출)</td><td><span class=&quot;pill coral&quot;>다음</span></td></tr>
+      <tr><td class=&quot;col&quot;>N-2</td><td>어드민 위임 관리 SB (발급·회수·대리 발행)</td><td>예정</td></tr>
+      <tr><td class=&quot;col&quot;>N-3</td><td>코인 게이트 SB (독자 측 소비·구매·잔액 + 환율·결제·환불·미성년)</td><td>예정</td></tr>
+      <tr><td class=&quot;col&quot;>N-4</td><td>워크스페이스 화면 SB (제작 환경·팀 협업 범위)</td><td>예정</td></tr>
+      <tr><td class=&quot;col&quot;>N-5</td><td>DB·API 명세 V1.3.0 (어드민 운영 엔드포인트)</td><td>예정</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge&quot;>7-3</span>
+    <span class=&quot;name&quot;>본 문서가 풀지 않은 것 (Out of Scope)</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+    <ul class=&quot;list&quot;>
+      <li>어드민 각 화면의 정밀 SB (작품 등록·검수·가격 — N-1~N-2에서)</li>
+      <li>코인 게이트 독자 측 결제·소비 UI (별도 SB)</li>
+      <li>코인↔원화 환율·결제수단·환불·미성년 한도 정책</li>
+      <li>정산 RS/MG 계산 모델 상세</li>
+      <li>운영 role의 CS·통계·프로모션 화면</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ─── 부록 A ─── -->
+<div class=&quot;chapter-divider&quot; id=&quot;appx&quot;>
+  <span class=&quot;num&quot;>A</span>
+  <span class=&quot;title&quot;>부록 — 변경 이력</span>
+  <span class=&quot;sub&quot;>구현 불필요 · 의사결정 맥락</span>
+</div>
+
+<section class=&quot;section-intro&quot;>
+  <h2>이 부록의 성격</h2>
+  <p>본문(1~7장)만으로 구현에 필요한 모든 정의가 완결된다. 이 부록은 V1.3.0 구조에 이르기까지의 내부 의사결정 맥락을 기록한 것으로, <strong>구현 착수에는 필요하지 않다.</strong> &quot;왜 이 구조가 되었나&quot;가 궁금한 경우에만 참고한다.</p>
+</section>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge dark&quot;>A-1</span>
+    <span class=&quot;name&quot;>버전 히스토리</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+    <table>
+      <tr><th>버전</th><th>일시</th><th>상태</th><th>요지</th></tr>
+      <tr><td class=&quot;col&quot;>V1.2.0</td><td>2026.04.06</td><td>내부안</td><td>워크스페이스 경량화 — 검수·매출·정산·CP관리를 어드민으로 분리</td></tr>
+      <tr><td class=&quot;col&quot;>V1.2.1</td><td>2026.05.29</td><td>내부안 (미배포)</td><td>작가 페르소나 우선 — 검수·발행·위임을 워크스페이스로 재통합</td></tr>
+      <tr><td class=&quot;col&quot; style=&quot;color:var(--brand-red);&quot;>V1.3.0</td><td>2026.06.10</td><td>현행 (배포)</td><td>업로드·검수·가격·위임을 모두 어드민으로 일원화 · 문서를 워크스페이스 IA → <strong>작가 도구 통합 IA</strong>로 승격</td></tr>
+    </table>
+    <div class=&quot;callout&quot; style=&quot;margin-top:12px;&quot;>
+      <strong>V1.2.1은 배포되지 않았다.</strong> 내부 검토·회의를 거쳐 V1.3.0으로 갱신되었으므로, 개발TF에는 V1.3.0이 첫 배포 문서다. 본문은 V1.3.0 기준으로 완결되어 있어 이전 버전을 알 필요가 없다.
+    </div>
+    <div class=&quot;callout lavender&quot; style=&quot;margin-top:12px;&quot;>
+      <strong>문서 범위 변경.</strong> V1.2.x까지 이 문서는 &quot;워크스페이스 IA&quot;였으나, V1.3.0에서 운영이 어드민으로 일원화되면서 워크스페이스·어드민·에디터 세 표면을 함께 정의하는 <strong>통합 IA</strong>로 승격했다. 파일명도 <code>playtoon_platform_ia_v1.3.0</code>으로 변경(이전: <code>playtoon_workspace_v1.2.1_ia</code>).
+    </div>
+  </div>
+</div>
+
+<div class=&quot;card&quot;>
+  <div class=&quot;card-header&quot;>
+    <span class=&quot;badge dark&quot;>A-2</span>
+    <span class=&quot;name&quot;>V1.3.0 일원화 결정의 배경</span>
+  </div>
+  <div class=&quot;card-body&quot;>
+    <p>V1.2.1은 작가가 본인 작품을 직접 검수 제출하는 흐름을 워크스페이스에 두었다. 그러나 작가가 에디터에서 작품을 만드는 순간 플랫폼 DB(Series·Episodes·Interactive_Elements)에 모든 정보가 적재된다는 점에 주목하면, 워크스페이스에서 업로드 폼을 한 번, 어드민에서 가격·정산을 한 번 처리하는 것은 같은 데이터를 두 곳에서 만지는 이중 작업이다.</p>
+    <p>V1.3.0은 이 이중성을 제거한다. 작품 운영은 그 데이터를 다루는 어드민 한 곳에서 끝내고, 워크스페이스는 제작 환경·팀 협업이라는 본래 역할로 정리한다. 어드민은 계정 role로 운영·개인·CP를 이미 구분하므로 &quot;파트너 어드민&quot;을 별도 앱으로 둘 필요도 없다.</p>
+  </div>
+</div>
+
+<section class=&quot;section-intro&quot; style=&quot;margin-top:32px;background:linear-gradient(135deg,var(--brand-red-soft),var(--coral-soft));&quot;>
+  <h2>요약</h2>
+  <p>세 도구의 역할이 명확히 갈린다 — <strong>에디터는 제작, 워크스페이스는 제작 환경·팀, 어드민은 운영</strong>. 작가의 작품 운영(업로드·검수·가격·정산·위임)은 어드민 한 곳에서 완결되며, 개인·CP·운영이 같은 어드민에서 계정 role로만 구분된다.</p>
+  <div class=&quot;pills&quot; style=&quot;margin-top:16px;&quot;>
+    <span class=&quot;pill lavender&quot;>에디터 — 제작</span>
+    <span class=&quot;pill green&quot;>워크스페이스 — 제작 환경·팀</span>
+    <span class=&quot;pill red&quot;>어드민 — 운영 일원화</span>
+  </div>
+</section>
+
+<p style=&quot;text-align:center;color:var(--text-muted);margin-top:32px;font-size:11px;&quot;>— 끝 —</p>
+
+</main>
+
+
+</div>
+
+<footer class=&quot;doc-footer&quot;>
+  <strong>PlayToon</strong>작가 도구 통합 IA · V1.3.0 · 2026.06.10
+  <div class=&quot;meta-line&quot;>7장 + 부록 · 워크스페이스·어드민·에디터 통합 · 어드민 일원화 · 3개 권한 레이어 · 단독 완결</div>
+</footer>
+
+<script>
+const links = document.querySelectorAll('.sidebar a');
+const sections = document.querySelectorAll('[id]');
+function activate() {
+  let current = '';
+  sections.forEach(s => {
+    if (s.getBoundingClientRect().top < 200) current = s.id;
+  });
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+}
+window.addEventListener('scroll', activate);
+links.forEach(l => l.addEventListener('click', e => {
+  const t = document.querySelector(l.getAttribute('href'));
+  if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+}));
+</script>
+
+</body>
+</html>
+" ></iframe>
+<iframe class="frame" id="fr_n1" title="N-1 어드민 작가 작업 SB" srcdoc="<!DOCTYPE html>
+<html lang=&quot;ko&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
+<title>어드민 작가 작업 SB · V1.0.0</title>
+<link href=&quot;https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css&quot; rel=&quot;stylesheet&quot;>
+<style>
+:root{
+  --red:#DC3545; --red-d:#B02A37; --red-soft:#FBE9EB;
+  --maroon:#6B1F1F; --maroon-d:#4E1616;
+  --lav:#A99DE4; --lav-soft:#EEEBFA; --lav-d:#8273C9;
+  --coral:#FB923C; --coral-soft:#FFEDD5; --coral-d:#9A3412;
+  --yellow:#FACC15; --yellow-soft:#FEF7D6;
+  --ink:#1A1417; --ink-2:#544A4D; --ink-3:#8A8084;
+  --line:#E7E2E4; --line-2:#F1EEEF;
+  --bg:#FAF8F9; --surf:#FFFFFF; --surf-2:#F6F3F5;
+  --ok:#1A7F52; --ok-soft:#E3F3EB; --warn:#C77700; --warn-soft:#FBEFD8;
+  --r-s:6px; --r:10px; --r-l:16px;
+  --sh-s:0 1px 2px rgba(26,20,23,.06);
+  --sh:0 4px 16px rgba(26,20,23,.08);
+  --font:&quot;Pretendard Variable&quot;,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --mono:&quot;SFMono-Regular&quot;,Consolas,&quot;Liberation Mono&quot;,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:&quot;ss01&quot;,&quot;tnum&quot;}
+::selection{background:var(--lav);color:#fff}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line);height:60px;display:flex;align-items:center;gap:16px;padding:0 22px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}
+.brand .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--coral),var(--maroon));display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;box-shadow:var(--sh-s)}
+.brand .nm{font-size:15.5px}
+.brand .nm small{display:block;font-size:10.5px;font-weight:600;color:var(--ink-3);letter-spacing:.02em;line-height:1}
+.topbar .ver{margin-left:6px;font-size:11px;font-weight:700;color:var(--coral-d);background:var(--coral-soft);padding:3px 9px;border-radius:999px}
+.topbar .sp{flex:1}
+.topbar .crumb{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.topbar .crumb b{color:var(--ink)}
+
+.wrap{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - 60px)}
+.side{border-right:1px solid var(--line);background:var(--surf);padding:20px 14px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+.side h6{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;margin:18px 10px 8px}
+.side h6:first-child{margin-top:0}
+.side a{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:var(--r-s);font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none;transition:.14s;cursor:pointer}
+.side a .n{width:18px;height:18px;border-radius:5px;background:var(--surf-2);color:var(--ink-3);font-size:10px;font-weight:800;display:grid;place-items:center;flex:none}
+.side a:hover{background:var(--coral-soft);color:var(--maroon)}
+.side a.on{background:var(--maroon);color:#fff}
+.side a.on .n{background:rgba(255,255,255,.22);color:#fff}
+.main{padding:34px 40px 90px;max-width:1100px}
+
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--coral-d);background:var(--coral-soft);padding:5px 11px;border-radius:999px;margin-bottom:14px}
+h1.t{font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.2;margin-bottom:10px}
+h1.t .accent{color:var(--coral-d)}
+.lead{font-size:15px;color:var(--ink-2);max-width:64ch;margin-bottom:8px}
+h2.s{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:42px 0 14px;padding-top:18px;display:flex;align-items:center;gap:10px}
+h2.s .bar{width:4px;height:20px;border-radius:2px;background:var(--coral)}
+h3.ss{font-size:15.5px;font-weight:800;margin:26px 0 10px;color:var(--maroon)}
+p.tx{font-size:14px;color:var(--ink-2);margin:8px 0;max-width:70ch}
+.section{scroll-margin-top:80px;margin-bottom:8px}
+.divider{height:1px;background:var(--line);margin:40px 0}
+
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--sh-s)}
+.pad{padding:22px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr}}
+
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surf-2);color:var(--ink-2);border:1px solid var(--line)}
+.tag.red{background:var(--red-soft);color:var(--red-d);border-color:transparent}
+.tag.lav{background:var(--lav-soft);color:var(--lav-d);border-color:transparent}
+.tag.coral{background:var(--coral-soft);color:var(--coral-d);border-color:transparent}
+.tag.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.tag.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.tag.mar{background:#F3E7E7;color:var(--maroon);border-color:transparent}
+
+.note{border-left:3px solid var(--lav);background:var(--lav-soft);padding:13px 16px;border-radius:0 var(--r) var(--r) 0;font-size:13px;color:var(--maroon-d);margin:14px 0}
+.note b{color:var(--maroon)}
+.note.warn{border-color:var(--yellow);background:var(--yellow-soft);color:#6b5200}
+.note.warn b{color:#6b5200}
+.note.red{border-color:var(--red);background:var(--red-soft);color:var(--maroon-d)}
+.note.coral{border-color:var(--coral);background:var(--coral-soft);color:var(--coral-d)}
+.note.coral b{color:var(--coral-d)}
+
+.pol{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--maroon);color:#fff;letter-spacing:.01em}
+.pol.alt{background:var(--lav-d)}
+.pol.coral{background:var(--coral-d)}
+
+table.tb{width:100%;border-collapse:collapse;font-size:13px;background:var(--surf);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:12px 0}
+table.tb th{background:var(--surf-2);text-align:left;padding:11px 13px;font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:.02em;border-bottom:1px solid var(--line)}
+table.tb td{padding:10px 13px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:top}
+table.tb tr:last-child td{border-bottom:none}
+table.tb code{font-family:var(--mono);font-size:12px;background:var(--surf-2);padding:1px 6px;border-radius:5px;color:var(--maroon)}
+
+.steps{display:flex;flex-wrap:wrap;gap:0;margin:16px 0 8px}
+.step{flex:1;min-width:120px;position:relative;padding:0 8px}
+.step .dot{width:30px;height:30px;border-radius:50%;background:var(--surf);border:2px solid var(--line);color:var(--ink-3);font-weight:800;font-size:13px;display:grid;place-items:center;margin-bottom:9px;position:relative;z-index:2}
+.step.act .dot{background:var(--coral);border-color:var(--coral);color:#fff}
+.step::before{content:&quot;&quot;;position:absolute;top:14px;left:-50%;width:100%;height:2px;background:var(--line);z-index:1}
+.step:first-child::before{display:none}
+.step.act::before{background:var(--coral)}
+.step .lb{font-size:12.5px;font-weight:700;color:var(--ink)}
+.step .ds{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+
+.wf{border:1.5px solid var(--ink);border-radius:var(--r);background:var(--surf);overflow:hidden;margin:14px 0;box-shadow:var(--sh)}
+.wf-bar{background:var(--ink);color:#fff;padding:8px 14px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px}
+.wf-bar .dots{display:flex;gap:5px}
+.wf-bar .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4)}
+.wf-bar .url{margin-left:auto;font-family:var(--mono);font-size:10.5px;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:6px;font-weight:500}
+.wf-body{padding:18px}
+.fld{border:1px dashed var(--line);border-radius:var(--r-s);padding:11px 13px;margin:9px 0;background:var(--surf-2)}
+.fld .fl{font-size:11px;font-weight:800;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between}
+.fld .fl .req{color:var(--red)}
+.fld .fv{font-size:13.5px;color:var(--ink);margin-top:5px;font-weight:500}
+.fld.ghost .fv{color:var(--ink-3);font-weight:400;font-style:italic}
+.row{display:flex;gap:9px}.row>*{flex:1}
+.btnp{display:inline-flex;align-items:center;gap:7px;background:var(--coral);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:var(--r-s);border:none}
+.btnp.ghost{background:var(--surf);color:var(--ink-2);border:1px solid var(--line)}
+.btnp.mar{background:var(--maroon)}
+.dz{border:2px dashed var(--lav);border-radius:var(--r);background:var(--lav-soft);padding:28px;text-align:center;color:var(--lav-d);font-weight:700;font-size:13px;margin:10px 0}
+.dz small{display:block;font-weight:500;color:var(--ink-3);margin-top:5px;font-size:11.5px}
+
+.stt{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:999px}
+.stt::before{content:&quot;&quot;;width:7px;height:7px;border-radius:50%}
+.stt.draft{background:var(--surf-2);color:var(--ink-2)}.stt.draft::before{background:var(--ink-3)}
+.stt.review{background:var(--lav-soft);color:var(--lav-d)}.stt.review::before{background:var(--lav-d)}
+.stt.reject{background:var(--red-soft);color:var(--red-d)}.stt.reject::before{background:var(--red)}
+.stt.approve{background:var(--ok-soft);color:var(--ok)}.stt.approve::before{background:var(--ok)}
+.stt.publish{background:var(--maroon);color:#fff}.stt.publish::before{background:var(--yellow)}
+.stt.hold{background:var(--coral-soft);color:var(--coral-d)}.stt.hold::before{background:var(--coral)}
+
+pre.code{background:var(--ink);color:#EDE8EA;font-family:var(--mono);font-size:12px;line-height:1.65;padding:16px 18px;border-radius:var(--r);overflow-x:auto;margin:12px 0}
+pre.code .k{color:var(--lav)}pre.code .s{color:var(--yellow)}pre.code .c{color:var(--ink-3)}
+
+ul.spec{list-style:none;margin:10px 0}
+ul.spec li{position:relative;padding:7px 0 7px 24px;font-size:13.5px;color:var(--ink-2);border-bottom:1px solid var(--line-2)}
+ul.spec li:last-child{border-bottom:none}
+ul.spec li::before{content:&quot;&quot;;position:absolute;left:4px;top:14px;width:7px;height:7px;border-radius:2px;background:var(--coral);transform:rotate(45deg)}
+ul.spec li b{color:var(--ink)}
+
+.flow{display:flex;align-items:stretch;gap:0;margin:16px 0;flex-wrap:wrap}
+.flow .box{flex:1;min-width:140px;background:var(--surf);border:1.5px solid var(--line);border-radius:var(--r);padding:14px;text-align:center}
+.flow .box.coral{border-color:var(--coral);background:var(--coral-soft)}
+.flow .box.lav{border-color:var(--lav);background:var(--lav-soft)}
+.flow .box.mar{border-color:var(--maroon);background:#F3E7E7}
+.flow .box .h{font-size:13px;font-weight:800;color:var(--ink)}
+.flow .box .d{font-size:11px;color:var(--ink-2);margin-top:4px}
+.flow .arr{align-self:center;color:var(--ink-3);font-size:20px;padding:0 6px;font-weight:300}
+@media(max-width:780px){.flow .arr{transform:rotate(90deg)}}
+
+.rolebar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.rolebar .rc{flex:1;min-width:130px;border:1px solid var(--line);border-radius:var(--r);padding:12px;background:var(--surf)}
+.rolebar .rc.on{border-color:var(--coral);background:var(--coral-soft)}
+.rolebar .rc .rt{font-size:13px;font-weight:800;color:var(--ink)}
+.rolebar .rc .rd{font-size:11px;color:var(--ink-3);margin-top:3px}
+
+footer.ft{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+footer.ft b{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class=&quot;topbar&quot;>
+  <div class=&quot;brand&quot;>
+    <div class=&quot;logo&quot;>A</div>
+    <div class=&quot;nm&quot;>Playtoon Admin<small>어드민 작가 작업 (N-1)</small></div>
+  </div>
+  <span class=&quot;ver&quot;>SB V1.0.0</span>
+  <div class=&quot;sp&quot;></div>
+  <div class=&quot;crumb&quot;>IA V1.3.0 정합 · <b>admin.playtoon.io</b></div>
+</div>
+<div class=&quot;wrap&quot;>
+  <nav class=&quot;side&quot; id=&quot;nav&quot;></nav>
+  <main class=&quot;main&quot; id=&quot;main&quot;></main>
+</div>
+<script>
+window.SB_NAV = [
+  { group:&quot;개요&quot;, items:[
+    { id:&quot;overview&quot;, n:&quot;0&quot;, label:&quot;문서 개요 · 정합 기준&quot; },
+    { id:&quot;role&quot;,     n:&quot;R&quot;, label:&quot;로그인 · role 자동 분기&quot; },
+    { id:&quot;flow&quot;,     n:&quot;F&quot;, label:&quot;작가 작업 6-Step&quot; },
+  ]},
+  { group:&quot;어드민 작가 작업&quot;, items:[
+    { id:&quot;s1&quot;, n:&quot;1&quot;, label:&quot;작품(Series) 등록&quot; },
+    { id:&quot;s2&quot;, n:&quot;2&quot;, label:&quot;회차 업로드 · 본편 희망가&quot; },
+    { id:&quot;s3&quot;, n:&quot;3&quot;, label:&quot;게이트 가격 제안&quot; },
+    { id:&quot;s4&quot;, n:&quot;4&quot;, label:&quot;검수 제출 (6-Step)&quot; },
+    { id:&quot;s5&quot;, n:&quot;5&quot;, label:&quot;운영 가격 조정 (검수 측)&quot; },
+    { id:&quot;s6&quot;, n:&quot;6&quot;, label:&quot;예약 공개 · 정산 연동&quot; },
+  ]},
+  { group:&quot;부속&quot;, items:[
+    { id:&quot;deleg&quot;, n:&quot;D&quot;, label:&quot;위임 · 대리 작업 · D-3&quot; },
+    { id:&quot;states&quot;, n:&quot;S&quot;, label:&quot;검수 5상태&quot; },
+  ]},
+  { group:&quot;레퍼런스&quot;, items:[
+    { id:&quot;db&quot;,  n:&quot;B&quot;, label:&quot;DB 필드 매핑&quot; },
+    { id:&quot;open&quot;, n:&quot;Q&quot;, label:&quot;미결 · 다음 단계&quot; },
+  ]},
+];
+
+window.SB_BODY = `
+
+<section class=&quot;section&quot; id=&quot;overview&quot;>
+  <span class=&quot;eyebrow&quot;>Storyboard · 어드민 N-1 · IA V1.3.0 정합</span>
+  <h1 class=&quot;t&quot;>어드민 <span class=&quot;accent&quot;>작가 작업</span> 프로세스</h1>
+  <p class=&quot;lead&quot;>작가가 어드민(admin.playtoon.io)에서 작품을 등록·업로드하고, 가격 희망가를 제안한 뒤 검수를 제출하는 전 과정. 가격은 검수 단계에서 운영이 최종 확정한다. IA V1.3.0의 &quot;운영 일원화&quot; 원칙에 따라 모든 작업이 어드민 한 곳에서 완결된다.</p>
+
+  <div class=&quot;grid g3&quot; style=&quot;margin-top:20px&quot;>
+    <div class=&quot;card pad&quot;>
+      <div class=&quot;tag coral&quot;>정합 기준 · IA V1.3.0</div>
+      <ul class=&quot;spec&quot; style=&quot;margin-top:8px&quot;>
+        <li><b>운영 일원화</b> — 어드민 한 곳</li>
+        <li><b>role 자동 분기</b> (운영/개인/CP)</li>
+        <li><b>가격 2단계</b> — 희망가 → 운영 확정</li>
+        <li><b>Author 불변(P-4)</b> · uploader 분리</li>
+        <li><b>D-3</b> 대리 업로드 외부 비공개</li>
+      </ul>
+    </div>
+    <div class=&quot;card pad&quot;>
+      <div class=&quot;tag lav&quot;>DB 스키마 · V1.0.0</div>
+      <ul class=&quot;spec&quot; style=&quot;margin-top:8px&quot;>
+        <li><code>Series</code> 작품 마스터</li>
+        <li><code>Episodes</code> 회차·게시·가격</li>
+        <li><code>Interactive_Elements</code> 게이트</li>
+        <li><code>Media_Files</code> 원고·CDN</li>
+        <li><code>Settlement_Reports</code> 정산</li>
+      </ul>
+    </div>
+    <div class=&quot;card pad&quot;>
+      <div class=&quot;tag red&quot;>디자인 시스템</div>
+      <ul class=&quot;spec&quot; style=&quot;margin-top:8px&quot;>
+        <li>Primary <b>#DC3545</b> · Coral <b>#FB923C</b></li>
+        <li>Maroon <b>#6B1F1F</b></li>
+        <li>Lavender <b>#A99DE4</b></li>
+        <li>Yellow <b>#FACC15</b></li>
+        <li>Pretendard Variable</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class=&quot;note coral&quot;><b>이전 업로드 SB 대체.</b> 워크스페이스 기준으로 만들었던 &quot;작가 작품 업로드 프로세스 SB V1.1.0&quot;은 IA V1.3.0의 어드민 일원화에 따라 본 어드민 SB로 대체된다. 작가의 업로드·검수·가격 작업 위치가 워크스페이스 → 어드민으로 이동했다.</div>
+</section>
+
+<section class=&quot;section&quot; id=&quot;role&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>로그인 · role 자동 분기</h2>
+  <p class=&quot;tx&quot;>어드민은 별도의 &quot;파트너 어드민&quot;이 아니다. 운영·개인·CP가 같은 어드민에 로그인하고, 계정 role에 따라 메뉴와 데이터 범위가 자동으로 갈린다. 본 SB는 작가 작업(개인 author / CP author)을 다룬다.</p>
+  <div class=&quot;rolebar&quot;>
+    <div class=&quot;rc on&quot;><div class=&quot;rt&quot;>개인 author</div><div class=&quot;rd&quot;>본인 작품 전체 · 본 SB 대상</div></div>
+    <div class=&quot;rc on&quot;><div class=&quot;rt&quot;>CP author</div><div class=&quot;rd&quot;>본인 작품 · 본 SB 대상</div></div>
+    <div class=&quot;rc&quot;><div class=&quot;rt&quot;>CP master</div><div class=&quot;rd&quot;>회사 관제 · 위임</div></div>
+    <div class=&quot;rc&quot;><div class=&quot;rt&quot;>CP accounting</div><div class=&quot;rd&quot;>정산 조회</div></div>
+    <div class=&quot;rc&quot;><div class=&quot;rt&quot;>운영</div><div class=&quot;rd&quot;>검수·가격확정·CS</div></div>
+  </div>
+  <div class=&quot;note&quot;><b>분기 기준 = L3 AUTHOR 역할.</b> 로그인 시 계정의 AUTHOR.role(author/accounting/master)과 cp_id로 화면이 결정된다. 개인 author는 cp_id가 NULL, CP author는 소속 CP를 가진다. 운영 role만 가격 최종 확정·CS·통계에 접근.</div>
+</section>
+
+<section class=&quot;section&quot; id=&quot;flow&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>작가 작업 6-Step</h2>
+  <p class=&quot;tx&quot;>에디터에서 제작이 끝나 product_id가 발행된 상태에서 출발. 작가는 어드민에서 등록→업로드→가격제안→검수제출까지 하고, 5·6단계는 운영/시스템이 이어받는다.</p>
+  <div class=&quot;steps&quot;>
+    <div class=&quot;step act&quot;><div class=&quot;dot&quot;>1</div><div class=&quot;lb&quot;>작품 등록</div><div class=&quot;ds&quot;>Series</div></div>
+    <div class=&quot;step act&quot;><div class=&quot;dot&quot;>2</div><div class=&quot;lb&quot;>회차 업로드</div><div class=&quot;ds&quot;>본편 희망가</div></div>
+    <div class=&quot;step act&quot;><div class=&quot;dot&quot;>3</div><div class=&quot;lb&quot;>가격 제안</div><div class=&quot;ds&quot;>게이트 희망가</div></div>
+    <div class=&quot;step act&quot;><div class=&quot;dot&quot;>4</div><div class=&quot;lb&quot;>검수 제출</div><div class=&quot;ds&quot;>REVIEW 진입</div></div>
+    <div class=&quot;step act&quot;><div class=&quot;dot&quot;>5</div><div class=&quot;lb&quot;>운영 조정</div><div class=&quot;ds&quot;>가격 확정</div></div>
+    <div class=&quot;step act&quot;><div class=&quot;dot&quot;>6</div><div class=&quot;lb&quot;>예약·정산</div><div class=&quot;ds&quot;>노출·RS 분배</div></div>
+  </div>
+  <div class=&quot;note&quot;><b>작가 책임 1~4, 운영 책임 5.</b> 1~4단계는 작가(또는 위임 팀원)가, 5단계 가격 최종 확정은 운영이 검수 중에 수행한다. 6단계는 승인 후 자동/예약.</div>
+</section>
+
+<div class=&quot;divider&quot;></div>
+
+<section class=&quot;section&quot; id=&quot;s1&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>STEP 1 · 작품(Series) 등록</h2>
+  <p class=&quot;tx&quot;>어드민 작품·회차 관리에서 새 작품을 등록한다. <code>Series</code> 레코드가 생성되고, <b>Author 불변(P-4)</b>에 따라 author는 팀장으로 고정된다. 에디터에서 이미 제작된 프로젝트를 연결하거나, 신규 등록할 수 있다.</p>
+  <div class=&quot;wf&quot;>
+    <div class=&quot;wf-bar&quot;><div class=&quot;dots&quot;><i></i><i></i><i></i></div> 작품 등록 <span class=&quot;url&quot;>admin.playtoon.io/series/new</span></div>
+    <div class=&quot;wf-body&quot;>
+      <div class=&quot;fld&quot;><div class=&quot;fl&quot;>에디터 프로젝트 연결</div><div class=&quot;fv&quot;>&quot;빗속의 선택&quot; (project_8842) ▾ · product_id 2건 발행됨</div></div>
+      <div class=&quot;row&quot;>
+        <div class=&quot;fld&quot;><div class=&quot;fl&quot;>작품 유형 <span class=&quot;req&quot;>*</span></div><div class=&quot;fv&quot;>◉ 플레이툰　○ 일반 웹툰</div></div>
+        <div class=&quot;fld&quot;><div class=&quot;fl&quot;>관람 등급 <span class=&quot;req&quot;>*</span></div><div class=&quot;fv&quot;>15세 이용가 ▾</div></div>
+      </div>
+      <div class=&quot;fld&quot;><div class=&quot;fl&quot;>작품명 <span class=&quot;req&quot;>*</span></div><div class=&quot;fv&quot;>빗속의 선택</div></div>
+      <div class=&quot;fld&quot;><div class=&quot;fl&quot;>장르 · 태그</div><div class=&quot;fv&quot;>로맨스 · 판타지 / #학원물 #회귀</div></div>
+      <div class=&quot;row&quot;>
+        <div class=&quot;fld&quot;><div class=&quot;fl&quot;>Author <span class=&quot;req&quot;>*</span> · 고정</div><div class=&quot;fv&quot;>김작가 (팀장) 🔒</div></div>
+        <div class=&quot;fld ghost&quot;><div class=&quot;fl&quot;>진입 role · 자동</div><div class=&quot;fv&quot;>개인 author (cp_id: NULL)</div></div>
+      </div>
+      <div style=&quot;text-align:right;margin-top:8px&quot;><span class=&quot;btnp ghost&quot;>취소</span> <span class=&quot;btnp&quot;>작품 등록</span></div>
+    </div>
+  </div>
+  <div class=&quot;note red&quot;><b>Author 불변 (P-4).</b> author는 등록 시 팀장으로 고정되고 위임 팀원이 등록해도 변하지 않는다. 실제 작업자는 <code>uploader</code>에 분리 기록.</div>
+  <table class=&quot;tb&quot;>
+    <tr><th>UI 필드</th><th>DB 매핑</th><th>비고</th></tr>
+    <tr><td>에디터 프로젝트 연결</td><td>project_id → Series</td><td>이미 적재된 product_id 동기화</td></tr>
+    <tr><td>작품 유형</td><td><code>Series.toon_type</code></td><td>플레이툰 / 일반웹툰</td></tr>
+    <tr><td>작품명</td><td><code>Series.title</code></td><td>VARCHAR(255) NOT NULL</td></tr>
+    <tr><td>장르 · 등급</td><td><code>genre · rating_type</code></td><td>rating NOT NULL</td></tr>
+    <tr><td>Author(고정)</td><td><code>Series.partner_id</code> → Authors</td><td>팀장 고정 · P-4</td></tr>
+    <tr><td>(초기값)</td><td><code>service_status</code> = DRAFT</td><td>판매 전</td></tr>
+  </table>
+</section>
+
+<section class=&quot;section&quot; id=&quot;s2&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>STEP 2 · 회차 업로드 · 본편 희망가</h2>
+  <p class=&quot;tx&quot;>회차 게시 정보를 확정하고 회차 본편 가격에 <b>희망가</b>를 입력한다. 이 값은 &quot;제안&quot;으로 기록되며 검수 단계에서 운영이 확정한다(가격 2단계).</p>
+  <div class=&quot;wf&quot;>
+    <div class=&quot;wf-bar&quot;><div class=&quot;dots&quot;><i></i><i></i><i></i></div> 회차 업로드 <span class=&quot;url&quot;>admin.playtoon.io/series/1024/episodes/new</span></div>
+    <div class=&quot;wf-body&quot;>
+      <div class=&quot;row&quot;>
+        <div class=&quot;fld&quot;><div class=&quot;fl&quot;>회차 번호 <span class=&quot;req&quot;>*</span></div><div class=&quot;fv&quot;>1</div></div>
+        <div class=&quot;fld&quot;><div class=&quot;fl&quot;>소제목</div><div class=&quot;fv&quot;>빗속의 첫 만남</div></div>
+      </div>
+      <div class=&quot;row&quot;>
+        <div class=&quot;fld&quot;><div class=&quot;fl&quot;>본편 희망가 <span class=&quot;req&quot;>*</span></div><div class=&quot;fv&quot;>300 PT　<span class=&quot;tag warn&quot;>제안값</span></div></div>
+        <div class=&quot;fld&quot;><div class=&quot;fl&quot;>무료 전환일</div><div class=&quot;fv&quot;>2026-07-15 (기다무) ▾</div></div>
+      </div>
+      <div class=&quot;fld&quot;><div class=&quot;fl&quot;>예약 게시 희망일</div><div class=&quot;fv&quot;>2026-06-20 11:00 (운영 승인 후 확정)</div></div>
+      <div class=&quot;dz&quot;>🖼️ 일반 웹툰 원고 업로드 (플레이툰은 에디터 자동)<small>S3 직접 업로드 · WebP 자동 변환 · 워터마크 주입</small></div>
+    </div>
+  </div>
+  <div class=&quot;note warn&quot;><b>본편 희망가도 제안값.</b> 작가가 입력한 300PT는 곧바로 확정되지 않는다. 검수 단계에서 운영이 시장·정책을 보고 조정·확정한다(STEP 5).</div>
+  <table class=&quot;tb&quot;>
+    <tr><th>UI 필드</th><th>DB 매핑</th><th>비고</th></tr>
+    <tr><td>회차 번호</td><td><code>Episodes.chapter_no</code></td><td>INT NOT NULL</td></tr>
+    <tr><td>소제목</td><td><code>Episodes.sub_title</code></td><td>-</td></tr>
+    <tr><td>본편 희망가</td><td><code>Episodes.price_cash</code> (제안)</td><td>운영 확정 전까지 proposed</td></tr>
+    <tr><td>무료 전환일</td><td><code>free_release_at</code></td><td>NULL 허용</td></tr>
+    <tr><td>예약 게시 희망일</td><td><code>publish_at</code> (잠정)</td><td>승인 후 확정</td></tr>
+    <tr><td>원고</td><td><code>Media_Files</code></td><td>이미지 파이프라인</td></tr>
+    <tr><td>(초기값)</td><td><code>review_status</code> = WAITING</td><td>제출 전</td></tr>
+  </table>
+</section>
+
+<section class=&quot;section&quot; id=&quot;s3&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>STEP 3 · 게이트 가격 제안</h2>
+  <p class=&quot;tx&quot;>에디터가 발행한 게이트 상품(product_id)에 작가가 <b>희망가를 제안</b>한다. 상품 종류·위치·연출은 에디터에서 결정된 것이라 읽기 전용. 작가는 가격·문구만 제안한다.</p>
+  <div class=&quot;wf&quot;>
+    <div class=&quot;wf-bar&quot;><div class=&quot;dots&quot;><i></i><i></i><i></i></div> 게이트 가격 제안 <span class=&quot;url&quot;>.../episodes/ep_5567/gates</span></div>
+    <div class=&quot;wf-body&quot;>
+      <div style=&quot;font-size:12px;font-weight:700;color:var(--ink-3);margin-bottom:8px&quot;>에디터 발행 상품 · 2건 <span class=&quot;tag warn&quot;>희망가 입력</span></div>
+      <div class=&quot;card pad&quot; style=&quot;margin-bottom:10px&quot;>
+        <div style=&quot;display:flex;justify-content:space-between;align-items:center&quot;>
+          <div><code>INT_RESCUE_HERO</code><div style=&quot;font-size:12px;color:var(--ink-3);margin-top:3px&quot;>연타 인터랙션 · 주인공 구하기 (읽기전용)</div></div>
+          <span class=&quot;tag lav&quot;>MASH_BUTTON</span>
+        </div>
+        <div class=&quot;row&quot; style=&quot;margin-top:10px&quot;>
+          <div class=&quot;fld&quot;><div class=&quot;fl&quot;>희망가(코인) <span class=&quot;req&quot;>*</span></div><div class=&quot;fv&quot;>20　<span class=&quot;tag warn&quot;>제안값</span></div></div>
+          <div class=&quot;fld&quot;><div class=&quot;fl&quot;>결제 안내 문구</div><div class=&quot;fv&quot;>20코인으로 영웅 구하기</div></div>
+        </div>
+      </div>
+      <div class=&quot;card pad&quot;>
+        <div style=&quot;display:flex;justify-content:space-between;align-items:center&quot;>
+          <div><code>NODE_ACTION_CLIMAX</code><div style=&quot;font-size:12px;color:var(--ink-3);margin-top:3px&quot;>연출 업그레이드 · 프리미엄 VFX (읽기전용)</div></div>
+          <span class=&quot;tag lav&quot;>PAYWALL_CHOICE</span>
+        </div>
+        <div class=&quot;row&quot; style=&quot;margin-top:10px&quot;>
+          <div class=&quot;fld&quot;><div class=&quot;fl&quot;>희망가(코인) <span class=&quot;req&quot;>*</span></div><div class=&quot;fv&quot;>10　<span class=&quot;tag warn&quot;>제안값</span></div></div>
+          <div class=&quot;fld&quot;><div class=&quot;fl&quot;>결제 안내 문구</div><div class=&quot;fv&quot;>10코인으로 더 화려한 연출 보기</div></div>
+        </div>
+      </div>
+      <div style=&quot;text-align:right;margin-top:10px&quot;><span class=&quot;btnp ghost&quot;>에디터에서 게이트 수정</span> <span class=&quot;btnp&quot;>희망가 저장</span></div>
+    </div>
+  </div>
+  <div class=&quot;note&quot;><b>가격·문구만 제안.</b> 게이트 종류(MASH/CHOICE)·위치·on_purchase/on_skip 분기는 에디터에서만 변경. 작가는 희망가와 안내 문구만 제안하고, 운영이 검수 시 확정한다.</div>
+  <table class=&quot;tb&quot;>
+    <tr><th>UI 필드</th><th>DB 매핑</th><th>편집 주체</th></tr>
+    <tr><td>상품 ID(읽기전용)</td><td><code>Interactive_Elements.element_id</code></td><td>에디터 발행</td></tr>
+    <tr><td>게이트 종류</td><td><code>element_type</code></td><td>에디터 (읽기전용)</td></tr>
+    <tr><td>희망가(코인)</td><td><code>price_cash</code> (제안)</td><td>작가 제안 → 운영 확정</td></tr>
+    <tr><td>안내 문구</td><td><code>element_name</code></td><td>작가 제안</td></tr>
+    <tr><td>연출 모션</td><td><code>default/unlock/unlock_loop_animation</code></td><td>에디터 (읽기전용)</td></tr>
+  </table>
+</section>
+
+<section class=&quot;section&quot; id=&quot;s4&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>STEP 4 · 검수 제출 (6-Step 모달)</h2>
+  <p class=&quot;tx&quot;>작품·회차·희망가가 채워지면 검수 제출이 활성화된다. 제출 시 <span class=&quot;stt review&quot;>REVIEW</span>로 전이하며 검수 큐로 넘어간다. 위임 팀원이 제출하면 4단계에서 위임 권한을 검증한다(IA 정합).</p>
+  <div class=&quot;flow&quot;>
+    <div class=&quot;box coral&quot;><div class=&quot;h&quot;>1 사전 체크</div><div class=&quot;d&quot;>제목·이미지·메타·게이트</div></div>
+    <div class=&quot;arr&quot;>→</div>
+    <div class=&quot;box coral&quot;><div class=&quot;h&quot;>2 미리보기</div><div class=&quot;d&quot;>독자 뷰어 동일</div></div>
+    <div class=&quot;arr&quot;>→</div>
+    <div class=&quot;box coral&quot;><div class=&quot;h&quot;>3 검수 메모</div><div class=&quot;d&quot;>200자 + 첨부</div></div>
+    <div class=&quot;arr&quot;>→</div>
+    <div class=&quot;box mar&quot;><div class=&quot;h&quot;>4 권한 확인</div><div class=&quot;d&quot;>위임 시 검증</div></div>
+  </div>
+  <div class=&quot;wf&quot;>
+    <div class=&quot;wf-bar&quot;><div class=&quot;dots&quot;><i></i><i></i><i></i></div> 검수 제출 <span class=&quot;url&quot;>.../series/1024/submit</span></div>
+    <div class=&quot;wf-body&quot;>
+      <ul class=&quot;spec&quot;>
+        <li>✅ 작품 메타데이터 완료</li>
+        <li>✅ 회차 1건 · 본편 희망가 300PT</li>
+        <li>✅ 게이트 2건 · 희망가 20/10코인</li>
+        <li>⚠️ 19세 작품 — 본인인증 게이트 확인 필요</li>
+      </ul>
+      <div class=&quot;fld&quot;><div class=&quot;fl&quot;>제출 대상</div><div class=&quot;fv&quot;>Ep.1 빗속의 첫 만남 · 게이트 2건 포함</div></div>
+      <div class=&quot;fld&quot;><div class=&quot;fl&quot;>검수 메모</div><div class=&quot;fv&quot;>200자 이내 + 첨부 1</div></div>
+      <div class=&quot;fld ghost&quot;><div class=&quot;fl&quot;>대리 제출 시 (위임)</div><div class=&quot;fv&quot;>author 김작가 / uploader 박팀원 / 위임 D-2432 · 만료 확인</div></div>
+      <div style=&quot;text-align:right;margin-top:8px&quot;><span class=&quot;btnp ghost&quot;>임시저장(DRAFT)</span> <span class=&quot;btnp mar&quot;>검수 제출</span></div>
+    </div>
+  </div>
+  <div class=&quot;note warn&quot;><b>가격 미확정도 제출 가능.</b> 희망가만 있으면 검수 제출된다. 가격은 검수 중 운영이 확정하므로, 작가가 제안가를 못 정해도 흐름이 막히지 않는다.</div>
+</section>
+
+<section class=&quot;section&quot; id=&quot;s5&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>STEP 5 · 운영 가격 조정 (검수 측)</h2>
+  <p class=&quot;tx&quot;>운영 role이 검수 중에 보는 화면. 작가 희망가를 참고해 최종 가격을 확정한다. 수정 시 제안가→확정가 이력이 Audit Log에 남는다. <b>가격 2단계의 확정 지점.</b></p>
+  <div class=&quot;wf&quot;>
+    <div class=&quot;wf-bar&quot;><div class=&quot;dots&quot;><i></i><i></i><i></i></div> 검수 · 가격 확정 <span class=&quot;url&quot;>admin.playtoon.io/review/ep_5567 (운영 role)</span></div>
+    <div class=&quot;wf-body&quot;>
+      <div style=&quot;font-size:12px;font-weight:700;color:var(--ink-3);margin-bottom:8px&quot;>가격 확정 · 작가 제안 → 운영 확정</div>
+      <table class=&quot;tb&quot; style=&quot;margin:0&quot;>
+        <tr><th>항목</th><th>작가 제안</th><th>운영 확정</th><th>비고</th></tr>
+        <tr><td>본편 (Ep.1)</td><td>300 PT</td><td>300 PT</td><td>제안 수용</td></tr>
+        <tr><td><code>INT_RESCUE_HERO</code></td><td>20코인</td><td><b>15코인</b></td><td>정책 하향</td></tr>
+        <tr><td><code>NODE_ACTION_CLIMAX</code></td><td>10코인</td><td>10코인</td><td>제안 수용</td></tr>
+      </table>
+      <div class=&quot;row&quot; style=&quot;margin-top:10px&quot;>
+        <div class=&quot;fld&quot;><div class=&quot;fl&quot;>조정 사유 (Audit)</div><div class=&quot;fv&quot;>신규작 진입 단가 정책 적용</div></div>
+        <div class=&quot;fld&quot;><div class=&quot;fl&quot;>검수 판정</div><div class=&quot;fv&quot;>◉ 승인　○ 반려　○ 보류 ▾</div></div>
+      </div>
+      <div style=&quot;text-align:right;margin-top:8px&quot;><span class=&quot;btnp ghost&quot;>반려</span> <span class=&quot;btnp mar&quot;>가격 확정 + 승인</span></div>
+    </div>
+  </div>
+  <div class=&quot;note red&quot;><b>가격 주도권은 운영.</b> 작가 제안은 보존·참고되며, 최종 결정은 운영이 한다. 변경 시 <code>price_cash</code> 제안값 → 확정값으로 갱신되고 변경 이력이 Audit Log에 기록된다.</div>
+  <pre class=&quot;code&quot;><span class=&quot;c&quot;>// 가격 확정 시 Audit Log 기록 (개념)</span>
+{
+  <span class=&quot;k&quot;>&quot;action&quot;</span>: <span class=&quot;s&quot;>&quot;PRICE_CONFIRM&quot;</span>,
+  <span class=&quot;k&quot;>&quot;element_id&quot;</span>: <span class=&quot;s&quot;>&quot;INT_RESCUE_HERO&quot;</span>,
+  <span class=&quot;k&quot;>&quot;proposed_by&quot;</span>: <span class=&quot;s&quot;>&quot;author:김작가&quot;</span>, <span class=&quot;k&quot;>&quot;proposed&quot;</span>: 20,
+  <span class=&quot;k&quot;>&quot;confirmed_by&quot;</span>: <span class=&quot;s&quot;>&quot;ops:운영자01&quot;</span>,  <span class=&quot;k&quot;>&quot;confirmed&quot;</span>: 15,
+  <span class=&quot;k&quot;>&quot;reason&quot;</span>: <span class=&quot;s&quot;>&quot;신규작 진입 단가 정책&quot;</span>
+}</pre>
+</section>
+
+<section class=&quot;section&quot; id=&quot;s6&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>STEP 6 · 예약 공개 · 정산 연동</h2>
+  <p class=&quot;tx&quot;>승인되면 예약 공개 일시가 확정되어 플랫폼에 노출되고, 이후 거래가 정산 파이프로 흐른다. 작가는 결과를 조회만 한다.</p>
+  <div class=&quot;flow&quot;>
+    <div class=&quot;box coral&quot;><div class=&quot;h&quot;>승인 확정</div><div class=&quot;d&quot;>가격·게시일 확정</div></div>
+    <div class=&quot;arr&quot;>→</div>
+    <div class=&quot;box&quot;><div class=&quot;h&quot;>플랫폼 노출</div><div class=&quot;d&quot;>독자에게 게이트 활성</div></div>
+    <div class=&quot;arr&quot;>→</div>
+    <div class=&quot;box mar&quot;><div class=&quot;h&quot;>정산 연동</div><div class=&quot;d&quot;>net → RS 분배</div></div>
+  </div>
+  <table class=&quot;tb&quot;>
+    <tr><th>단계</th><th>DB</th><th>비고</th></tr>
+    <tr><td>예약 공개</td><td><code>publish_at</code> 확정 · service_status ON_SALE</td><td>발행 1시간 전까지 변경</td></tr>
+    <tr><td>독자 거래</td><td><code>Transaction_History</code></td><td>회차·게이트 구매</td></tr>
+    <tr><td>정산</td><td><code>Settlement_Reports</code></td><td>net 추출 → RS 분배 → MG 상계</td></tr>
+  </table>
+  <div class=&quot;note&quot;><b>정산 분배 상세는 별도.</b> 작가 RS·플랫폼 fee·CP RS 계산 화면은 어드민 정산·계약 영역(IA 3장 ④) 소관. 본 SB는 작가 작업 흐름까지만 다룬다.</div>
+</section>
+
+<div class=&quot;divider&quot;></div>
+
+<section class=&quot;section&quot; id=&quot;deleg&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>위임 · 대리 작업 · D-3</h2>
+  <p class=&quot;tx&quot;>위임받은 팀원도 같은 어드민에서 작가 작업을 수행한다(IA V1.3.0: 위임 발급·사용 모두 어드민). Author는 불변, uploader는 분리 기록, 외부에는 비공개.</p>
+  <div class=&quot;grid g2&quot;>
+    <div class=&quot;card pad&quot;>
+      <div class=&quot;pol&quot;>P-4 · Author 불변</div>
+      <p class=&quot;tx&quot; style=&quot;margin-top:8px&quot;>대리 작업이어도 <code>Series.author</code> = 팀장 고정. 화면 상단 &quot;작가: 팀장&quot; + &quot;대리 작업 모드&quot; 배지.</p>
+    </div>
+    <div class=&quot;card pad&quot;>
+      <div class=&quot;pol coral&quot;>D-3 · 외부 비공개</div>
+      <p class=&quot;tx&quot; style=&quot;margin-top:8px&quot;>대리 작업 사실은 독자에게 비공개. 어드민·팀 내부는 author/uploader 분리 표시, 플랫폼 독자 뷰엔 author만.</p>
+    </div>
+  </div>
+  <table class=&quot;tb&quot;>
+    <tr><th>역할</th><th>작품 등록</th><th>가격 제안</th><th>검수 제출</th><th>가격 확정</th><th>외부 노출</th></tr>
+    <tr><td>팀장(author)</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>author 표기</td></tr>
+    <tr><td>위임 팀원(uploader)</td><td>✅(위임)</td><td>✅(위임)</td><td>✅(위임)</td><td>❌</td><td><b>비공개(D-3)</b></td></tr>
+    <tr><td>운영</td><td>❌</td><td>❌</td><td>검수</td><td>✅</td><td>—</td></tr>
+  </table>
+  <div class=&quot;note&quot;><b>위임 검증.</b> 검수 제출 4단계에서 위임 만료·회수 여부를 확인하고, 만료 시 차단한다. 위임 발급·회수 화면은 N-2 어드민 위임 관리 SB에서 별도 전개.</div>
+</section>
+
+<section class=&quot;section&quot; id=&quot;states&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>검수 5상태</h2>
+  <p class=&quot;tx&quot;>제출된 작품/회차의 상태 흐름. 작가는 어드민에서 실시간 추적하고, 반려 시 재제출한다.</p>
+  <div style=&quot;display:flex;gap:8px;flex-wrap:wrap;margin:14px 0&quot;>
+    <span class=&quot;stt draft&quot;>DRAFT 작성중</span>
+    <span class=&quot;stt review&quot;>REVIEW 검수중</span>
+    <span class=&quot;stt reject&quot;>REJECT 반려</span>
+    <span class=&quot;stt hold&quot;>HOLD 보류</span>
+    <span class=&quot;stt approve&quot;>APPROVE 승인</span>
+    <span class=&quot;stt publish&quot;>PUBLISH 발행</span>
+  </div>
+  <table class=&quot;tb&quot;>
+    <tr><th>상태</th><th>의미</th><th>작가 액션</th></tr>
+    <tr><td><span class=&quot;stt draft&quot;>DRAFT</span></td><td>작성 중 (제출 전)</td><td>편집·제출</td></tr>
+    <tr><td><span class=&quot;stt review&quot;>REVIEW</span></td><td>검수 큐·심사 중 (운영이 가격 확정)</td><td>대기 (취소 불가)</td></tr>
+    <tr><td><span class=&quot;stt reject&quot;>REJECT</span></td><td>반려</td><td>사유 확인 → 수정 → 재제출</td></tr>
+    <tr><td><span class=&quot;stt hold&quot;>HOLD</span></td><td>보류 (추가 정보 요청)</td><td>답신</td></tr>
+    <tr><td><span class=&quot;stt approve&quot;>APPROVE</span></td><td>승인 (가격·게시일 확정)</td><td>예약 공개 확인</td></tr>
+    <tr><td><span class=&quot;stt publish&quot;>PUBLISH</span></td><td>발행 (독자 노출)</td><td>이력 조회</td></tr>
+  </table>
+</section>
+
+<div class=&quot;divider&quot;></div>
+
+<section class=&quot;section&quot; id=&quot;db&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>DB 필드 매핑 · 종합</h2>
+  <table class=&quot;tb&quot;>
+    <tr><th>단계</th><th>테이블</th><th>핵심 컬럼 · 주체</th></tr>
+    <tr><td>1 작품 등록</td><td><code>Series</code></td><td>title·toon_type·partner_id·rating_type　<b>(작가)</b></td></tr>
+    <tr><td>2 회차</td><td><code>Episodes</code>·<code>Media_Files</code></td><td>chapter_no·price_cash(제안)·publish_at(잠정)·file_path　<b>(작가)</b></td></tr>
+    <tr><td>3 게이트 가격</td><td><code>Interactive_Elements</code></td><td>price_cash(제안)·element_name　<b>(작가 제안)</b></td></tr>
+    <tr><td>4 검수 제출</td><td>(상태)</td><td>review_status WAITING → REVIEW　<b>(작가)</b></td></tr>
+    <tr><td>5 가격 확정</td><td><code>Episodes·Interactive_Elements</code></td><td>price_cash 제안 → 확정 · Audit Log　<b>(운영)</b></td></tr>
+    <tr><td>6 정산</td><td><code>Transaction_History·Settlement_Reports</code></td><td>net → RS 분배　<b>(시스템)</b></td></tr>
+    <tr><td>위임</td><td>Audit Log</td><td>uploader_id (author와 분리)</td></tr>
+  </table>
+  <pre class=&quot;code&quot;><span class=&quot;c&quot;>// 가격 상태 모델 (제안 → 확정)</span>
+price_cash: {
+  <span class=&quot;k&quot;>&quot;proposed&quot;</span>: 20,        <span class=&quot;c&quot;>// 작가 희망가</span>
+  <span class=&quot;k&quot;>&quot;confirmed&quot;</span>: 15,       <span class=&quot;c&quot;>// 운영 확정가 (null이면 미확정)</span>
+  <span class=&quot;k&quot;>&quot;status&quot;</span>: <span class=&quot;s&quot;>&quot;CONFIRMED&quot;</span>  <span class=&quot;c&quot;>// PROPOSED | CONFIRMED</span>
+}</pre>
+</section>
+
+<section class=&quot;section&quot; id=&quot;open&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>미결 · 다음 단계</h2>
+  <table class=&quot;tb&quot;>
+    <tr><th style=&quot;width:30%&quot;>항목</th><th>내용</th><th style=&quot;width:18%&quot;>귀속</th></tr>
+    <tr><td>price_cash 제안/확정 스키마</td><td>단일 컬럼 + status로 갈지, proposed/confirmed 분리 컬럼으로 갈지 (DB V1.3.0)</td><td><span class=&quot;tag mar&quot;>DB 결정</span></td></tr>
+    <tr><td>개인 author 어드민 경량 뷰</td><td>운영용 UI가 과하지 않도록 role별 노출 범위 (IA E-1)</td><td><span class=&quot;tag coral&quot;>디자인</span></td></tr>
+    <tr><td>위임 발급·회수 화면</td><td>어드민 위임 관리</td><td><span class=&quot;tag lav&quot;>N-2</span></td></tr>
+    <tr><td>정산 분배 화면</td><td>작가 RS·플랫폼 fee·CP RS</td><td><span class=&quot;tag mar&quot;>정산 SB</span></td></tr>
+    <tr><td>독자 측 코인 소비·구매</td><td>잔액·충전·결제수단·환불·미성년 한도</td><td><span class=&quot;tag lav&quot;>N-3 코인게이트</span></td></tr>
+  </table>
+  <div class=&quot;note&quot;><b>다음 작업.</b> N-2 어드민 위임 관리 SB → N-3 코인 게이트 SB(독자 측) → N-4 워크스페이스 화면 SB → N-5 DB·API V1.3.0. 본 N-1이 IA V1.3.0 4장을 화면으로 구현한 첫 SB다.</div>
+</section>
+
+<footer class=&quot;ft&quot;>
+  <b>어드민 작가 작업 SB · V1.0.0 (N-1)</b> · Playtoon Admin · IA V1.3.0 정합(운영 일원화 / role 자동 분기 / 가격 2단계 / Author 불변 P-4 / D-3 / 검수 5상태) · DB 스키마 V1.0.0 · 이전 워크스페이스 업로드 SB V1.1.0 대체
+</footer>
+`;
+
+(function(){
+  var nav=document.getElementById('nav'), main=document.getElementById('main');
+  (window.SB_NAV||[]).forEach(function(g){
+    var h=document.createElement('h6');h.textContent=g.group;nav.appendChild(h);
+    g.items.forEach(function(it){
+      var a=document.createElement('a');a.href='#'+it.id;a.dataset.id=it.id;
+      a.innerHTML='<span class=&quot;n&quot;>'+it.n+'</span>'+it.label;
+      nav.appendChild(a);
+    });
+  });
+  main.innerHTML=window.SB_BODY||'';
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var secs=links.map(function(a){return document.getElementById(a.dataset.id);}).filter(Boolean);
+  function spy(){
+    var y=window.scrollY+120,cur=secs[0];
+    secs.forEach(function(s){if(s&amp;&amp;s.offsetTop<=y)cur=s;});
+    links.forEach(function(a){a.classList.toggle('on',cur&amp;&amp;a.dataset.id===cur.id);});
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
+  links.forEach(function(a){a.addEventListener('click',function(e){
+    e.preventDefault();var t=document.getElementById(a.dataset.id);
+    if(t)window.scrollTo({top:t.offsetTop-72,behavior:'smooth'});
+  });});
+})();
+</script>
+</body>
+</html>
+" style="display:none"></iframe>
+<iframe class="frame" id="fr_n2" title="N-2 어드민 위임 관리 SB" srcdoc="<!DOCTYPE html>
+<html lang=&quot;ko&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
+<title>어드민 위임 관리 SB · V1.0.0</title>
+<link href=&quot;https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css&quot; rel=&quot;stylesheet&quot;>
+<style>
+:root{
+  --red:#DC3545; --red-d:#B02A37; --red-soft:#FBE9EB;
+  --maroon:#6B1F1F; --maroon-d:#4E1616;
+  --lav:#A99DE4; --lav-soft:#EEEBFA; --lav-d:#8273C9;
+  --coral:#FB923C; --coral-soft:#FFEDD5; --coral-d:#9A3412;
+  --yellow:#FACC15; --yellow-soft:#FEF7D6;
+  --ink:#1A1417; --ink-2:#544A4D; --ink-3:#8A8084;
+  --line:#E7E2E4; --line-2:#F1EEEF;
+  --bg:#FAF8F9; --surf:#FFFFFF; --surf-2:#F6F3F5;
+  --ok:#1A7F52; --ok-soft:#E3F3EB; --warn:#C77700; --warn-soft:#FBEFD8;
+  --r-s:6px; --r:10px; --r-l:16px;
+  --sh-s:0 1px 2px rgba(26,20,23,.06);
+  --sh:0 4px 16px rgba(26,20,23,.08);
+  --font:&quot;Pretendard Variable&quot;,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --mono:&quot;SFMono-Regular&quot;,Consolas,&quot;Liberation Mono&quot;,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:&quot;ss01&quot;,&quot;tnum&quot;}
+::selection{background:var(--lav);color:#fff}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line);height:60px;display:flex;align-items:center;gap:16px;padding:0 22px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}
+.brand .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--lav),var(--maroon));display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;box-shadow:var(--sh-s)}
+.brand .nm{font-size:15.5px}
+.brand .nm small{display:block;font-size:10.5px;font-weight:600;color:var(--ink-3);letter-spacing:.02em;line-height:1}
+.topbar .ver{margin-left:6px;font-size:11px;font-weight:700;color:var(--lav-d);background:var(--lav-soft);padding:3px 9px;border-radius:999px}
+.topbar .sp{flex:1}
+.topbar .crumb{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.topbar .crumb b{color:var(--ink)}
+
+.wrap{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - 60px)}
+.side{border-right:1px solid var(--line);background:var(--surf);padding:20px 14px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+.side h6{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;margin:18px 10px 8px}
+.side h6:first-child{margin-top:0}
+.side a{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:var(--r-s);font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none;transition:.14s;cursor:pointer}
+.side a .n{width:18px;height:18px;border-radius:5px;background:var(--surf-2);color:var(--ink-3);font-size:10px;font-weight:800;display:grid;place-items:center;flex:none}
+.side a:hover{background:var(--lav-soft);color:var(--maroon)}
+.side a.on{background:var(--maroon);color:#fff}
+.side a.on .n{background:rgba(255,255,255,.22);color:#fff}
+.main{padding:34px 40px 90px;max-width:1100px}
+
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lav-d);background:var(--lav-soft);padding:5px 11px;border-radius:999px;margin-bottom:14px}
+h1.t{font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.2;margin-bottom:10px}
+h1.t .accent{color:var(--lav-d)}
+.lead{font-size:15px;color:var(--ink-2);max-width:64ch;margin-bottom:8px}
+h2.s{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:42px 0 14px;padding-top:18px;display:flex;align-items:center;gap:10px}
+h2.s .bar{width:4px;height:20px;border-radius:2px;background:var(--lav)}
+h3.ss{font-size:15.5px;font-weight:800;margin:26px 0 10px;color:var(--maroon)}
+p.tx{font-size:14px;color:var(--ink-2);margin:8px 0;max-width:70ch}
+.section{scroll-margin-top:80px;margin-bottom:8px}
+.divider{height:1px;background:var(--line);margin:40px 0}
+
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--sh-s)}
+.pad{padding:22px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr}}
+
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surf-2);color:var(--ink-2);border:1px solid var(--line)}
+.tag.red{background:var(--red-soft);color:var(--red-d);border-color:transparent}
+.tag.lav{background:var(--lav-soft);color:var(--lav-d);border-color:transparent}
+.tag.coral{background:var(--coral-soft);color:var(--coral-d);border-color:transparent}
+.tag.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.tag.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.tag.mar{background:#F3E7E7;color:var(--maroon);border-color:transparent}
+
+.note{border-left:3px solid var(--lav);background:var(--lav-soft);padding:13px 16px;border-radius:0 var(--r) var(--r) 0;font-size:13px;color:var(--maroon-d);margin:14px 0}
+.note b{color:var(--maroon)}
+.note.warn{border-color:var(--yellow);background:var(--yellow-soft);color:#6b5200}
+.note.warn b{color:#6b5200}
+.note.red{border-color:var(--red);background:var(--red-soft);color:var(--maroon-d)}
+.note.coral{border-color:var(--coral);background:var(--coral-soft);color:var(--coral-d)}
+.note.coral b{color:var(--coral-d)}
+
+.pol{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--maroon);color:#fff;letter-spacing:.01em}
+.pol.alt{background:var(--lav-d)}
+.pol.coral{background:var(--coral-d)}
+
+table.tb{width:100%;border-collapse:collapse;font-size:13px;background:var(--surf);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:12px 0}
+table.tb th{background:var(--surf-2);text-align:left;padding:11px 13px;font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:.02em;border-bottom:1px solid var(--line)}
+table.tb td{padding:10px 13px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:top}
+table.tb tr:last-child td{border-bottom:none}
+table.tb code{font-family:var(--mono);font-size:12px;background:var(--surf-2);padding:1px 6px;border-radius:5px;color:var(--maroon)}
+table.tb .y{color:var(--ok);font-weight:800}
+table.tb .nn{color:var(--ink-3)}
+
+.steps{display:flex;flex-wrap:wrap;gap:0;margin:16px 0 8px}
+.step{flex:1;min-width:110px;position:relative;padding:0 8px}
+.step .dot{width:30px;height:30px;border-radius:50%;background:var(--surf);border:2px solid var(--line);color:var(--ink-3);font-weight:800;font-size:13px;display:grid;place-items:center;margin-bottom:9px;position:relative;z-index:2}
+.step.act .dot{background:var(--lav-d);border-color:var(--lav-d);color:#fff}
+.step::before{content:&quot;&quot;;position:absolute;top:14px;left:-50%;width:100%;height:2px;background:var(--line);z-index:1}
+.step:first-child::before{display:none}
+.step.act::before{background:var(--lav-d)}
+.step .lb{font-size:12.5px;font-weight:700;color:var(--ink)}
+.step .ds{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+
+.wf{border:1.5px solid var(--ink);border-radius:var(--r);background:var(--surf);overflow:hidden;margin:14px 0;box-shadow:var(--sh)}
+.wf-bar{background:var(--ink);color:#fff;padding:8px 14px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px}
+.wf-bar .dots{display:flex;gap:5px}
+.wf-bar .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4)}
+.wf-bar .url{margin-left:auto;font-family:var(--mono);font-size:10.5px;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:6px;font-weight:500}
+.wf-body{padding:18px}
+.fld{border:1px dashed var(--line);border-radius:var(--r-s);padding:11px 13px;margin:9px 0;background:var(--surf-2)}
+.fld .fl{font-size:11px;font-weight:800;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between}
+.fld .fl .req{color:var(--red)}
+.fld .fv{font-size:13.5px;color:var(--ink);margin-top:5px;font-weight:500}
+.fld.ghost .fv{color:var(--ink-3);font-weight:400;font-style:italic}
+.row{display:flex;gap:9px}.row>*{flex:1}
+.btnp{display:inline-flex;align-items:center;gap:7px;background:var(--lav-d);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:var(--r-s);border:none}
+.btnp.ghost{background:var(--surf);color:var(--ink-2);border:1px solid var(--line)}
+.btnp.mar{background:var(--maroon)}
+.btnp.red{background:var(--red)}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);margin:3px 12px 3px 0}
+
+.stt{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:999px}
+.stt::before{content:&quot;&quot;;width:7px;height:7px;border-radius:50%}
+.stt.active{background:var(--ok-soft);color:var(--ok)}.stt.active::before{background:var(--ok)}
+.stt.expire{background:var(--surf-2);color:var(--ink-2)}.stt.expire::before{background:var(--ink-3)}
+.stt.revoke{background:var(--red-soft);color:var(--red-d)}.stt.revoke::before{background:var(--red)}
+.stt.soon{background:var(--warn-soft);color:var(--warn)}.stt.soon::before{background:var(--warn)}
+
+pre.code{background:var(--ink);color:#EDE8EA;font-family:var(--mono);font-size:12px;line-height:1.65;padding:16px 18px;border-radius:var(--r);overflow-x:auto;margin:12px 0}
+pre.code .k{color:var(--lav)}pre.code .s{color:var(--yellow)}pre.code .c{color:var(--ink-3)}
+
+ul.spec{list-style:none;margin:10px 0}
+ul.spec li{position:relative;padding:7px 0 7px 24px;font-size:13.5px;color:var(--ink-2);border-bottom:1px solid var(--line-2)}
+ul.spec li:last-child{border-bottom:none}
+ul.spec li::before{content:&quot;&quot;;position:absolute;left:4px;top:14px;width:7px;height:7px;border-radius:2px;background:var(--lav);transform:rotate(45deg)}
+ul.spec li b{color:var(--ink)}
+
+.flow{display:flex;align-items:stretch;gap:0;margin:16px 0;flex-wrap:wrap}
+.flow .box{flex:1;min-width:140px;background:var(--surf);border:1.5px solid var(--line);border-radius:var(--r);padding:14px;text-align:center}
+.flow .box.lav{border-color:var(--lav);background:var(--lav-soft)}
+.flow .box.coral{border-color:var(--coral);background:var(--coral-soft)}
+.flow .box.mar{border-color:var(--maroon);background:#F3E7E7}
+.flow .box .h{font-size:13px;font-weight:800;color:var(--ink)}
+.flow .box .d{font-size:11px;color:var(--ink-2);margin-top:4px}
+.flow .arr{align-self:center;color:var(--ink-3);font-size:20px;padding:0 6px;font-weight:300}
+@media(max-width:780px){.flow .arr{transform:rotate(90deg)}}
+
+.pcard{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--surf);margin:8px 0}
+.pcard .pt{font-size:13.5px;font-weight:800;color:var(--lav-d)}
+.pcard .pd{font-size:12.5px;color:var(--ink-2);margin-top:4px}
+
+footer.ft{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+footer.ft b{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class=&quot;topbar&quot;>
+  <div class=&quot;brand&quot;>
+    <div class=&quot;logo&quot;>D</div>
+    <div class=&quot;nm&quot;>Playtoon Admin<small>위임 관리 (N-2)</small></div>
+  </div>
+  <span class=&quot;ver&quot;>SB V1.0.0</span>
+  <div class=&quot;sp&quot;></div>
+  <div class=&quot;crumb&quot;>통합 IA V1.3.0 정합 · <b>admin.playtoon.io</b></div>
+</div>
+<div class=&quot;wrap&quot;>
+  <nav class=&quot;side&quot; id=&quot;nav&quot;></nav>
+  <main class=&quot;main&quot; id=&quot;main&quot;></main>
+</div>
+<script>
+window.SB_NAV = [
+  { group:&quot;개요&quot;, items:[
+    { id:&quot;overview&quot;, n:&quot;0&quot;, label:&quot;문서 개요 · 정합 기준&quot; },
+    { id:&quot;model&quot;,    n:&quot;M&quot;, label:&quot;위임 모델 · 6대 원칙&quot; },
+    { id:&quot;matrix&quot;,   n:&quot;X&quot;, label:&quot;발급자 · 수령자 권한&quot; },
+  ]},
+  { group:&quot;발급자(팀장/CP) 측&quot;, items:[
+    { id:&quot;issue&quot;, n:&quot;1&quot;, label:&quot;위임 발급 (5-Step 모달)&quot; },
+    { id:&quot;list&quot;,  n:&quot;2&quot;, label:&quot;발급된 위임 목록&quot; },
+    { id:&quot;revoke&quot;,n:&quot;3&quot;, label:&quot;위임 회수 (4-Step)&quot; },
+    { id:&quot;cp&quot;,    n:&quot;4&quot;, label:&quot;CP 마스터 · 무위임 토글&quot; },
+  ]},
+  { group:&quot;수령자(팀원) 측&quot;, items:[
+    { id:&quot;recv&quot;,  n:&quot;5&quot;, label:&quot;수령자 측 UI&quot; },
+    { id:&quot;proxy&quot;, n:&quot;6&quot;, label:&quot;대리 작업 · D-3&quot; },
+  ]},
+  { group:&quot;레퍼런스&quot;, items:[
+    { id:&quot;states&quot;, n:&quot;S&quot;, label:&quot;상태 · 이력 (Audit)&quot; },
+    { id:&quot;db&quot;,  n:&quot;B&quot;, label:&quot;DB · API 매핑&quot; },
+    { id:&quot;open&quot;, n:&quot;Q&quot;, label:&quot;미결 · 다음 단계&quot; },
+  ]},
+];
+
+window.SB_BODY = `
+
+<section class=&quot;section&quot; id=&quot;overview&quot;>
+  <span class=&quot;eyebrow&quot;>Storyboard · 어드민 N-2 · 통합 IA V1.3.0</span>
+  <h1 class=&quot;t&quot;>어드민 <span class=&quot;accent&quot;>위임 관리</span> 프로세스</h1>
+  <p class=&quot;lead&quot;>팀장(또는 CP 마스터)이 팀원에게 작품 발행 권한을 위임하고, 팀원이 그 권한으로 대리 작업하는 전 과정. 통합 IA V1.3.0에 따라 위임의 <b>발급·사용 모두 어드민</b>에서 완결된다.</p>
+
+  <div class=&quot;grid g3&quot; style=&quot;margin-top:20px&quot;>
+    <div class=&quot;card pad&quot;>
+      <div class=&quot;tag lav&quot;>정합 기준 · IA V1.3.0</div>
+      <ul class=&quot;spec&quot; style=&quot;margin-top:8px&quot;>
+        <li><b>발급·사용 모두 어드민</b></li>
+        <li><b>6대 원칙</b> P-1~P-6</li>
+        <li><b>P-4 Author 불변</b></li>
+        <li><b>D-3</b> 대리 작업 외부 비공개</li>
+        <li>위임 = <b>토큰형 권한</b> (시한·범위)</li>
+      </ul>
+    </div>
+    <div class=&quot;card pad&quot;>
+      <div class=&quot;tag coral&quot;>위임 액션 (P-6)</div>
+      <ul class=&quot;spec&quot; style=&quot;margin-top:8px&quot;>
+        <li><code>submit_review</code> 검수 제출 (필수)</li>
+        <li><code>respond_rejection</code> 반려 재제출</li>
+        <li><code>schedule_publish</code> 예약 공개</li>
+        <li><code>edit_publish_history</code> 발행 이력</li>
+      </ul>
+    </div>
+    <div class=&quot;card pad&quot;>
+      <div class=&quot;tag red&quot;>디자인 시스템</div>
+      <ul class=&quot;spec&quot; style=&quot;margin-top:8px&quot;>
+        <li>Primary <b>#DC3545</b> · Lavender <b>#A99DE4</b></li>
+        <li>Maroon <b>#6B1F1F</b> · Coral <b>#FB923C</b></li>
+        <li>Yellow <b>#FACC15</b></li>
+        <li>Pretendard Variable</li>
+        <li>N-1 어드민 SB와 동일 시스템</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class=&quot;note coral&quot;><b>N-1과의 연결.</b> N-1 어드민 작가 작업 SB의 검수 제출 4단계 &quot;권한 확인&quot;이 본 SB의 위임 토큰을 검증하는 지점이다. 위임이 발급되어 있어야 팀원이 N-1의 작가 작업을 대리 수행할 수 있다.</div>
+</section>
+
+<section class=&quot;section&quot; id=&quot;model&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>위임 모델 · 6대 원칙</h2>
+  <p class=&quot;tx&quot;>위임은 &quot;권한 부여&quot;가 아니라 &quot;시한·범위가 있는 토큰&quot;이다. 발급·연장·회수·만료가 명확하고, 모든 이벤트가 Audit Log에 남는다.</p>
+  <div class=&quot;grid g2&quot;>
+    <div class=&quot;pcard&quot;><div class=&quot;pt&quot;>P-1 · 토큰형 권한</div><div class=&quot;pd&quot;>시한·범위 있는 토큰. 발급·회수·만료 명확. 발급·사용 모두 어드민.</div></div>
+    <div class=&quot;pcard&quot;><div class=&quot;pt&quot;>P-2 · 발급자 제한</div><div class=&quot;pd&quot;>팀장 본인. CP 마스터는 회사 소속 팀에 한해 가능.</div></div>
+    <div class=&quot;pcard&quot;><div class=&quot;pt&quot;>P-3 · 수령자 제한</div><div class=&quot;pd&quot;>같은 팀의 active 멤버. 팀 외부 위임 불가.</div></div>
+    <div class=&quot;pcard&quot;><div class=&quot;pt&quot;>P-4 · Author 불변</div><div class=&quot;pd&quot;>위임받아 작업해도 작품 author는 팀장 고정.</div></div>
+    <div class=&quot;pcard&quot;><div class=&quot;pt&quot;>P-5 · 이력 추적</div><div class=&quot;pd&quot;>발급·연장·회수·만료·사용 전부 Audit Log 영구 보존.</div></div>
+    <div class=&quot;pcard&quot;><div class=&quot;pt&quot;>P-6 · 액션 범위 명시</div><div class=&quot;pd&quot;>submit_review / schedule_publish / edit_publish_history 액션별 명시.</div></div>
+  </div>
+</section>
+
+<section class=&quot;section&quot; id=&quot;matrix&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>발급자 · 수령자 권한</h2>
+  <p class=&quot;tx&quot;>누가 발급할 수 있고 누가 받을 수 있는지. IA 5장 권한 매트릭스(L1 협업 · L2 위임 · L3 AUTHOR)와 정합한다.</p>
+  <h3 class=&quot;ss&quot;>위임 발급 가능자 (P-2)</h3>
+  <table class=&quot;tb&quot;>
+    <tr><th>역할</th><th>대상</th><th>발급 가능</th></tr>
+    <tr><td>팀장 (TEAM owner = author)</td><td>본인 팀 멤버</td><td class=&quot;y&quot;>●</td></tr>
+    <tr><td>Editor / Commenter / Viewer</td><td>—</td><td class=&quot;nn&quot;>×</td></tr>
+    <tr><td>CP 마스터</td><td>회사 소속 모든 팀 멤버 + 본인</td><td class=&quot;y&quot;>●</td></tr>
+    <tr><td>CP 정산 담당 (accounting)</td><td>—</td><td class=&quot;nn&quot;>×</td></tr>
+  </table>
+  <h3 class=&quot;ss&quot;>위임 수령 가능자 (P-3)</h3>
+  <table class=&quot;tb&quot;>
+    <tr><th>대상</th><th>수령 가능</th><th>비고</th></tr>
+    <tr><td>같은 팀의 Editor</td><td class=&quot;y&quot;>●</td><td>L1 + L2 결합</td></tr>
+    <tr><td>같은 팀의 Commenter</td><td class=&quot;y&quot;>●</td><td>L1 + L2 결합</td></tr>
+    <tr><td>같은 팀의 Viewer</td><td class=&quot;y&quot;>●</td><td>L1 + L2 결합</td></tr>
+    <tr><td>다른 팀의 멤버</td><td class=&quot;nn&quot;>×</td><td>팀 외부 불가</td></tr>
+  </table>
+  <div class=&quot;note&quot;><b>L1 + L2 결합.</b> 협업 권한(L1)이 Editor/Commenter/Viewer여도, 위임(L2)을 받으면 그 액션 범위 안에서 검수 제출 등을 수행할 수 있다. 위임이 없으면 검수 제출 불가.</div>
+</section>
+
+<div class=&quot;divider&quot;></div>
+
+<section class=&quot;section&quot; id=&quot;issue&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>STEP 1 · 위임 발급 (5-Step 모달)</h2>
+  <p class=&quot;tx&quot;>어드민 위임 관리에서 [+ 위임 발급] 진입. 수령자·범위·액션·기간을 정하고 발급한다.</p>
+  <div class=&quot;steps&quot;>
+    <div class=&quot;step act&quot;><div class=&quot;dot&quot;>1</div><div class=&quot;lb&quot;>수령자 선택</div><div class=&quot;ds&quot;>active 멤버</div></div>
+    <div class=&quot;step act&quot;><div class=&quot;dot&quot;>2</div><div class=&quot;lb&quot;>범위</div><div class=&quot;ds&quot;>작품 지정</div></div>
+    <div class=&quot;step act&quot;><div class=&quot;dot&quot;>3</div><div class=&quot;lb&quot;>액션</div><div class=&quot;ds&quot;>P-6 범위</div></div>
+    <div class=&quot;step act&quot;><div class=&quot;dot&quot;>4</div><div class=&quot;lb&quot;>기간</div><div class=&quot;ds&quot;>최대 365일</div></div>
+    <div class=&quot;step act&quot;><div class=&quot;dot&quot;>5</div><div class=&quot;lb&quot;>발급</div><div class=&quot;ds&quot;>토큰 생성</div></div>
+  </div>
+  <div class=&quot;wf&quot;>
+    <div class=&quot;wf-bar&quot;><div class=&quot;dots&quot;><i></i><i></i><i></i></div> 위임 발급 <span class=&quot;url&quot;>admin.playtoon.io/delegation/new</span></div>
+    <div class=&quot;wf-body&quot;>
+      <div class=&quot;fld ghost&quot;><div class=&quot;fl&quot;>안내</div><div class=&quot;fv&quot;>휴가·출장·건강 등으로 직접 검수 제출이 어려울 때, 팀원에게 한시적 권한을 위임합니다.</div></div>
+      <div class=&quot;fld&quot;><div class=&quot;fl&quot;>수령자 <span class=&quot;req&quot;>*</span> · P-3</div><div class=&quot;fv&quot;>박팀원 (Editor) ▾ · active 멤버만 노출</div></div>
+      <div class=&quot;fld&quot;><div class=&quot;fl&quot;>범위 <span class=&quot;req&quot;>*</span></div><div class=&quot;fv&quot;>○ 모든 작품　◉ 특정 작품 — &quot;빗속의 선택&quot;</div></div>
+      <div class=&quot;fld&quot;><div class=&quot;fl&quot;>액션 <span class=&quot;req&quot;>*</span> · P-6</div><div class=&quot;fv&quot;><span class=&quot;chk&quot;>☑ 검수 제출 (필수)</span><span class=&quot;chk&quot;>☑ 반려 재제출</span><span class=&quot;chk&quot;>☐ 예약 공개</span><span class=&quot;chk&quot;>☐ 발행 이력</span></div></div>
+      <div class=&quot;row&quot;>
+        <div class=&quot;fld&quot;><div class=&quot;fl&quot;>시작 <span class=&quot;req&quot;>*</span></div><div class=&quot;fv&quot;>2026-06-10</div></div>
+        <div class=&quot;fld&quot;><div class=&quot;fl&quot;>종료 <span class=&quot;req&quot;>*</span> · 최대 365일</div><div class=&quot;fv&quot;>2026-07-10</div></div>
+      </div>
+      <div class=&quot;fld ghost&quot;><div class=&quot;fl&quot;>사유 (선택 · Audit 보존)</div><div class=&quot;fv&quot;>7월 첫째 주 출장</div></div>
+      <div style=&quot;text-align:right;margin-top:8px&quot;><span class=&quot;btnp ghost&quot;>취소</span> <span class=&quot;btnp&quot;>위임 발급</span></div>
+    </div>
+  </div>
+  <table class=&quot;tb&quot;>
+    <tr><th>UI 필드</th><th>DB / 토큰 필드</th><th>원칙</th></tr>
+    <tr><td>수령자</td><td><code>delegatee_id</code></td><td>P-3 (같은 팀 active)</td></tr>
+    <tr><td>범위</td><td><code>scope</code> (ALL / series_ids[])</td><td>P-6</td></tr>
+    <tr><td>액션</td><td><code>actions[]</code> (submit_review 필수)</td><td>P-6</td></tr>
+    <tr><td>기간</td><td><code>starts_at · expires_at</code></td><td>P-1 (최대 365일)</td></tr>
+    <tr><td>사유</td><td><code>reason</code> → Audit Log</td><td>P-5</td></tr>
+    <tr><td>(생성)</td><td><code>delegation_id</code> (D-####) · status ACTIVE</td><td>P-1</td></tr>
+  </table>
+</section>
+
+<section class=&quot;section&quot; id=&quot;list&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>STEP 2 · 발급된 위임 목록</h2>
+  <p class=&quot;tx&quot;>팀장/CP 마스터가 발급한 위임을 한눈에 관리. 만료 임박은 황색 표시, 행에서 바로 연장·회수.</p>
+  <div class=&quot;wf&quot;>
+    <div class=&quot;wf-bar&quot;><div class=&quot;dots&quot;><i></i><i></i><i></i></div> 위임 목록 <span class=&quot;url&quot;>admin.playtoon.io/delegation</span></div>
+    <div class=&quot;wf-body&quot;>
+      <table class=&quot;tb&quot; style=&quot;margin:0&quot;>
+        <tr><th>ID</th><th>수령자</th><th>범위</th><th>액션</th><th>유효기간</th><th>상태</th><th>조작</th></tr>
+        <tr><td><code>D-2431</code></td><td>박팀원</td><td>빗속의 선택</td><td>검수+재제출</td><td>~07-10</td><td><span class=&quot;stt active&quot;>활성</span></td><td>연장 · 회수</td></tr>
+        <tr><td><code>D-2418</code></td><td>이팀원</td><td>모든 작품</td><td>검수+예약</td><td>~06-13</td><td><span class=&quot;stt soon&quot;>D-3 임박</span></td><td>연장 · 회수</td></tr>
+        <tr><td><code>D-2402</code></td><td>최팀원</td><td>구작 3건</td><td>검수</td><td>05-31 종료</td><td><span class=&quot;stt expire&quot;>만료</span></td><td>재발급</td></tr>
+        <tr><td><code>D-2390</code></td><td>박팀원</td><td>단편선</td><td>검수</td><td>회수됨</td><td><span class=&quot;stt revoke&quot;>회수</span></td><td>—</td></tr>
+      </table>
+      <div style=&quot;text-align:right;margin-top:10px&quot;><span class=&quot;btnp mar&quot;>＋ 위임 발급</span></div>
+    </div>
+  </div>
+  <div class=&quot;note warn&quot;><b>D-3 만료 임박 알림.</b> 종료 3일 전부터 발급자에게 어드민 인앱 + 이메일 알림. 목록에서도 황색으로 강조해 [연장]/[회수]를 유도한다.</div>
+</section>
+
+<section class=&quot;section&quot; id=&quot;revoke&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>STEP 3 · 위임 회수 (4-Step)</h2>
+  <p class=&quot;tx&quot;>위임을 즉시 무효화한다. 회수 시 수령자에게 즉시 알림이 가고, 진행 중이던 대리 작업 권한이 차단된다.</p>
+  <div class=&quot;flow&quot;>
+    <div class=&quot;box lav&quot;><div class=&quot;h&quot;>1 회수 확인</div><div class=&quot;d&quot;>대상 위임 확인</div></div>
+    <div class=&quot;arr&quot;>→</div>
+    <div class=&quot;box lav&quot;><div class=&quot;h&quot;>2 사유 입력</div><div class=&quot;d&quot;>선택 · Audit</div></div>
+    <div class=&quot;arr&quot;>→</div>
+    <div class=&quot;box mar&quot;><div class=&quot;h&quot;>3 확인</div><div class=&quot;d&quot;>회수 실행</div></div>
+    <div class=&quot;arr&quot;>→</div>
+    <div class=&quot;box&quot;><div class=&quot;h&quot;>4 완료</div><div class=&quot;d&quot;>수령자 즉시 알림</div></div>
+  </div>
+  <div class=&quot;wf&quot;>
+    <div class=&quot;wf-bar&quot;><div class=&quot;dots&quot;><i></i><i></i><i></i></div> 위임 회수 <span class=&quot;url&quot;>.../delegation/D-2431/revoke</span></div>
+    <div class=&quot;wf-body&quot;>
+      <div class=&quot;fld&quot;><div class=&quot;fl&quot;>대상</div><div class=&quot;fv&quot;>D-2431 · 박팀원 · 빗속의 선택 · 검수+재제출</div></div>
+      <div class=&quot;fld ghost&quot;><div class=&quot;fl&quot;>회수 사유 (선택 · Audit 저장)</div><div class=&quot;fv&quot;>출장 일정 취소</div></div>
+      <div class=&quot;note red&quot; style=&quot;margin:8px 0&quot;>회수 즉시 박팀원의 대리 작업 권한이 차단됩니다. 진행 중인 검수 제출 화면이 있다면 다음 액션부터 막힙니다.</div>
+      <div style=&quot;text-align:right&quot;><span class=&quot;btnp ghost&quot;>취소</span> <span class=&quot;btnp red&quot;>회수하기</span></div>
+    </div>
+  </div>
+  <table class=&quot;tb&quot;>
+    <tr><th>액션</th><th>처리</th></tr>
+    <tr><td>회수 실행</td><td><code>status</code> ACTIVE → REVOKED · <code>revoked_at</code> 기록</td></tr>
+    <tr><td>수령자 알림</td><td>어드민 인앱 + 이메일 즉시 발송</td></tr>
+    <tr><td>이력</td><td>Audit Log: REVOKE 이벤트 + 사유 (P-5)</td></tr>
+  </table>
+</section>
+
+<section class=&quot;section&quot; id=&quot;cp&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>STEP 4 · CP 마스터 · 무위임 토글</h2>
+  <p class=&quot;tx&quot;>CP 소속 팀은 팀장 외에 CP 마스터도 위임을 발급할 수 있다. 또한 회사 정책으로 &quot;무위임 업로드&quot;를 켤 수 있다.</p>
+  <table class=&quot;tb&quot;>
+    <tr><th>발급자</th><th>대상 팀</th><th>발급 범위</th></tr>
+    <tr><td>팀장 (작가)</td><td>본인이 owner인 팀</td><td>팀 멤버에게 위임</td></tr>
+    <tr><td>CP 마스터</td><td>회사 소속 모든 팀</td><td>팀장↔팀원 위임 + 본인에게도 가능</td></tr>
+    <tr><td>CP 정산 담당</td><td>—</td><td>발급 권한 없음</td></tr>
+  </table>
+  <h3 class=&quot;ss&quot;>CP 마스터 무위임 업로드 토글 (D-1)</h3>
+  <div class=&quot;wf&quot;>
+    <div class=&quot;wf-bar&quot;><div class=&quot;dots&quot;><i></i><i></i><i></i></div> 회사 정책 <span class=&quot;url&quot;>admin.playtoon.io/cp/policy (CP master)</span></div>
+    <div class=&quot;wf-body&quot;>
+      <div class=&quot;fld&quot;><div class=&quot;fl&quot;>master_uploads_without_delegation</div><div class=&quot;fv&quot;>◉ OFF (기본·권장) — 작가별 위임 필요　○ ON — 위임 없이 회사 작품 업로드</div></div>
+    </div>
+  </div>
+  <table class=&quot;tb&quot;>
+    <tr><th>토글</th><th>CP 마스터 업로드</th><th>비고</th></tr>
+    <tr><td><span class=&quot;tag ok&quot;>OFF (기본)</span></td><td>작가별 위임 받아야 가능</td><td>작가 보호 우선</td></tr>
+    <tr><td><span class=&quot;tag mar&quot;>ON (회사 정책)</span></td><td>위임 없이 모든 회사 작품 업로드 (<code>upload_mode=cp_master</code>)</td><td>회사 책임 운영 편의</td></tr>
+  </table>
+  <div class=&quot;note coral&quot;><b>무위임이어도 P-4 불변.</b> CP 마스터가 무위임 업로드해도 작품 author는 작가 고정. <code>upload_mode=cp_master</code>로 기록되어 감사 추적 가능.</div>
+</section>
+
+<div class=&quot;divider&quot;></div>
+
+<section class=&quot;section&quot; id=&quot;recv&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>STEP 5 · 수령자(팀원) 측 UI</h2>
+  <p class=&quot;tx&quot;>위임받은 팀원이 어드민에서 보는 화면. 받은 위임이 대시보드·작업 영역에 노출되고, 대리 작업 진입점이 생긴다.</p>
+  <table class=&quot;tb&quot;>
+    <tr><th>위치</th><th>표시 내용</th><th>비고</th></tr>
+    <tr><td>대시보드 할 일</td><td>&quot;{팀장}님이 발행 권한을 위임했어요 · ~{날짜}&quot;</td><td>위임 직후</td></tr>
+    <tr><td>작품·회차 관리</td><td>[대리 작업] 탭에 위임받은 작품 목록</td><td>본인 작품과 분리</td></tr>
+    <tr><td>검수 제출 화면 (N-1)</td><td>상단 &quot;대리 작업 모드&quot; 배지 + 위임 ID</td><td>매 단계 확인</td></tr>
+    <tr><td>프로필</td><td>[위임받은 작품: N건]</td><td>사후 조회</td></tr>
+  </table>
+  <div class=&quot;wf&quot;>
+    <div class=&quot;wf-bar&quot;><div class=&quot;dots&quot;><i></i><i></i><i></i></div> 대리 작업 탭 <span class=&quot;url&quot;>admin.playtoon.io/proxy-works (수령자)</span></div>
+    <div class=&quot;wf-body&quot;>
+      <div class=&quot;fld&quot;><div class=&quot;fl&quot;>위임받은 작품</div><div class=&quot;fv&quot;>빗속의 선택 (D-2431) · 검수+재제출 · ~07-10　<span class=&quot;btnp&quot;>대리 작업 시작</span></div></div>
+      <div class=&quot;fld ghost&quot;><div class=&quot;fl&quot;>권한 밖 액션</div><div class=&quot;fv&quot;>예약 공개·발행 이력은 위임에 미포함 — 비활성</div></div>
+    </div>
+  </div>
+  <div class=&quot;note&quot;><b>액션 범위 강제(P-6).</b> 위임에 포함되지 않은 액션은 UI에서 비활성. 예: 검수+재제출만 위임받으면 예약 공개 버튼이 회색 처리되고 &quot;위임 범위 밖&quot; 툴팁.</div>
+</section>
+
+<section class=&quot;section&quot; id=&quot;proxy&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>STEP 6 · 대리 작업 · D-3</h2>
+  <p class=&quot;tx&quot;>대리 작업 시 author는 불변, uploader는 분리 기록, 외부에는 비공개. N-1의 작가 작업을 위임 토큰으로 수행한다.</p>
+  <div class=&quot;grid g2&quot;>
+    <div class=&quot;card pad&quot;>
+      <div class=&quot;pol&quot;>P-4 · Author 불변</div>
+      <p class=&quot;tx&quot; style=&quot;margin-top:8px&quot;>대리 작업이어도 <code>Series.author</code> = 팀장 고정. 화면 상단 &quot;작가: 팀장&quot; + &quot;대리 작업 모드 · D-2431&quot; 배지.</p>
+    </div>
+    <div class=&quot;card pad&quot;>
+      <div class=&quot;pol coral&quot;>D-3 · 외부 비공개</div>
+      <p class=&quot;tx&quot; style=&quot;margin-top:8px&quot;>대리 작업 사실은 독자에게 비공개. 어드민·팀 내부는 author/uploader 분리, 플랫폼 독자 뷰엔 author만.</p>
+    </div>
+  </div>
+  <table class=&quot;tb&quot;>
+    <tr><th>표시 위치</th><th>author</th><th>uploader</th></tr>
+    <tr><td>어드민·팀 내부 (업로드 이력)</td><td>김작가 (팀장·불변)</td><td>박팀원 (위임 D-2431)</td></tr>
+    <tr><td>검수자 (운영)</td><td>김작가</td><td>박팀원 — 검증용 노출</td></tr>
+    <tr><td>플랫폼 독자 뷰</td><td>김작가</td><td><b>비공개 (D-3)</b></td></tr>
+  </table>
+  <div class=&quot;note warn&quot;><b>검수 제출 시 위임 검증 (N-1 4단계).</b> 대리 제출 직전 위임 만료·회수 여부를 확인하고, 만료/회수면 차단 + &quot;위임이 만료되었습니다&quot; 안내. 이 검증이 N-1과 N-2를 잇는 계약 지점.</div>
+</section>
+
+<div class=&quot;divider&quot;></div>
+
+<section class=&quot;section&quot; id=&quot;states&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>상태 · 이력 (Audit)</h2>
+  <p class=&quot;tx&quot;>위임 토큰의 상태 흐름과, P-5에 따라 영구 보존되는 이벤트 로그.</p>
+  <div style=&quot;display:flex;gap:8px;flex-wrap:wrap;margin:14px 0&quot;>
+    <span class=&quot;stt active&quot;>ACTIVE 활성</span>
+    <span class=&quot;stt soon&quot;>만료 임박 (D-3)</span>
+    <span class=&quot;stt expire&quot;>EXPIRED 만료</span>
+    <span class=&quot;stt revoke&quot;>REVOKED 회수</span>
+  </div>
+  <table class=&quot;tb&quot;>
+    <tr><th>상태</th><th>의미</th><th>전이</th></tr>
+    <tr><td><span class=&quot;stt active&quot;>ACTIVE</span></td><td>유효 · 대리 작업 가능</td><td>→ 만료 / 회수</td></tr>
+    <tr><td><span class=&quot;stt expire&quot;>EXPIRED</span></td><td>기간 종료 · 자동 무효</td><td>재발급 가능</td></tr>
+    <tr><td><span class=&quot;stt revoke&quot;>REVOKED</span></td><td>발급자가 회수 · 즉시 무효</td><td>재발급 가능</td></tr>
+  </table>
+  <h3 class=&quot;ss&quot;>Audit Log 이벤트 (P-5)</h3>
+  <table class=&quot;tb&quot;>
+    <tr><th>이벤트</th><th>기록 내용</th></tr>
+    <tr><td>ISSUE</td><td>발급자·수령자·범위·액션·기간·사유</td></tr>
+    <tr><td>EXTEND</td><td>연장 전/후 만료일·사유</td></tr>
+    <tr><td>REVOKE</td><td>회수자·사유·시각</td></tr>
+    <tr><td>EXPIRE</td><td>자동 만료 시각</td></tr>
+    <tr><td>USE</td><td>대리 작업 수행 시 위임 ID·액션·대상 작품</td></tr>
+  </table>
+</section>
+
+<section class=&quot;section&quot; id=&quot;db&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>DB · API 매핑</h2>
+  <pre class=&quot;code&quot;><span class=&quot;c&quot;>// 위임 토큰 (개념 스키마)</span>
+DELEGATION {
+  <span class=&quot;k&quot;>&quot;delegation_id&quot;</span>: <span class=&quot;s&quot;>&quot;D-2431&quot;</span>,
+  <span class=&quot;k&quot;>&quot;delegator_id&quot;</span>: <span class=&quot;s&quot;>&quot;author:김작가&quot;</span>,   <span class=&quot;c&quot;>// 발급자 (P-2)</span>
+  <span class=&quot;k&quot;>&quot;delegatee_id&quot;</span>: <span class=&quot;s&quot;>&quot;member:박팀원&quot;</span>,    <span class=&quot;c&quot;>// 수령자 (P-3)</span>
+  <span class=&quot;k&quot;>&quot;scope&quot;</span>: { <span class=&quot;k&quot;>&quot;type&quot;</span>:<span class=&quot;s&quot;>&quot;SERIES&quot;</span>, <span class=&quot;k&quot;>&quot;series_ids&quot;</span>:[1024] },
+  <span class=&quot;k&quot;>&quot;actions&quot;</span>: [<span class=&quot;s&quot;>&quot;submit_review&quot;</span>,<span class=&quot;s&quot;>&quot;respond_rejection&quot;</span>],  <span class=&quot;c&quot;>// P-6</span>
+  <span class=&quot;k&quot;>&quot;starts_at&quot;</span>: <span class=&quot;s&quot;>&quot;2026-06-10&quot;</span>, <span class=&quot;k&quot;>&quot;expires_at&quot;</span>: <span class=&quot;s&quot;>&quot;2026-07-10&quot;</span>,
+  <span class=&quot;k&quot;>&quot;status&quot;</span>: <span class=&quot;s&quot;>&quot;ACTIVE&quot;</span>,            <span class=&quot;c&quot;>// ACTIVE|EXPIRED|REVOKED</span>
+  <span class=&quot;k&quot;>&quot;upload_mode&quot;</span>: <span class=&quot;s&quot;>&quot;delegated&quot;</span>     <span class=&quot;c&quot;>// delegated|cp_master</span>
+}</pre>
+  <table class=&quot;tb&quot;>
+    <tr><th>기능</th><th>Method · Endpoint</th><th>비고</th></tr>
+    <tr><td>위임 발급</td><td><code>POST /admin/delegations</code></td><td>P-2 발급자 검증</td></tr>
+    <tr><td>위임 목록</td><td><code>GET /admin/delegations</code></td><td>발급자 기준</td></tr>
+    <tr><td>위임 연장</td><td><code>PATCH /admin/delegations/{id}/extend</code></td><td>최대 365일 리미트</td></tr>
+    <tr><td>위임 회수</td><td><code>POST /admin/delegations/{id}/revoke</code></td><td>즉시 무효 + 알림</td></tr>
+    <tr><td>위임 검증</td><td><code>verify_delegation_permission()</code></td><td>N-1 검수 제출 4단계 호출</td></tr>
+    <tr><td>수령자 목록</td><td><code>GET /admin/delegations/received</code></td><td>대리 작업 탭</td></tr>
+  </table>
+  <div class=&quot;note&quot;><b>N-1 연동.</b> N-1 검수 제출 시 <code>POST /content/uploads</code> 헤더에 <code>X-Delegation-Id</code>를 실어 보내고, 백엔드가 <code>verify_delegation_permission()</code>로 만료·회수·액션 범위를 검증한다.</div>
+</section>
+
+<section class=&quot;section&quot; id=&quot;open&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>미결 · 다음 단계</h2>
+  <table class=&quot;tb&quot;>
+    <tr><th style=&quot;width:30%&quot;>항목</th><th>내용</th><th style=&quot;width:18%&quot;>귀속</th></tr>
+    <tr><td>위임 연장 UI 흐름</td><td>목록 [연장] → 신규 만료일 입력 모달 (최대 365일 리미트 재검증)</td><td><span class=&quot;tag lav&quot;>N-2 보강</span></td></tr>
+    <tr><td>다중 위임 충돌</td><td>같은 작품에 여러 수령자 위임 시 처리 (허용/경고)</td><td><span class=&quot;tag mar&quot;>정책 결정</span></td></tr>
+    <tr><td>위임 사용 이력 작가 조회</td><td>작가 본인이 &quot;내 작품에 누가 무엇을 했나&quot; 조회 (D-6)</td><td><span class=&quot;tag coral&quot;>디자인</span></td></tr>
+    <tr><td>알림 동선</td><td>발급·회수·만료임박 어드민 인앱+이메일 (IA E-3)</td><td><span class=&quot;tag lav&quot;>공통</span></td></tr>
+    <tr><td>DB·API 명세</td><td>DELEGATION 테이블·엔드포인트 확정</td><td><span class=&quot;tag mar&quot;>N-5</span></td></tr>
+  </table>
+  <div class=&quot;note&quot;><b>다음 작업.</b> N-3 코인 게이트 SB(독자 측 소비·구매·잔액 + 환율·결제·환불·미성년) → N-4 워크스페이스 화면 SB → N-5 DB·API V1.3.0. N-1·N-2로 어드민 작가/위임 작업이 정합되었다.</div>
+</section>
+
+<footer class=&quot;ft&quot;>
+  <b>어드민 위임 관리 SB · V1.0.0 (N-2)</b> · Playtoon Admin · 통합 IA V1.3.0 정합(발급·사용 어드민 / 6대 원칙 P-1~P-6 / Author 불변 P-4 / D-3 / 토큰형 권한) · N-1 어드민 작가 작업 SB와 연동
+</footer>
+`;
+
+(function(){
+  var nav=document.getElementById('nav'), main=document.getElementById('main');
+  (window.SB_NAV||[]).forEach(function(g){
+    var h=document.createElement('h6');h.textContent=g.group;nav.appendChild(h);
+    g.items.forEach(function(it){
+      var a=document.createElement('a');a.href='#'+it.id;a.dataset.id=it.id;
+      a.innerHTML='<span class=&quot;n&quot;>'+it.n+'</span>'+it.label;
+      nav.appendChild(a);
+    });
+  });
+  main.innerHTML=window.SB_BODY||'';
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var secs=links.map(function(a){return document.getElementById(a.dataset.id);}).filter(Boolean);
+  function spy(){
+    var y=window.scrollY+120,cur=secs[0];
+    secs.forEach(function(s){if(s&amp;&amp;s.offsetTop<=y)cur=s;});
+    links.forEach(function(a){a.classList.toggle('on',cur&amp;&amp;a.dataset.id===cur.id);});
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
+  links.forEach(function(a){a.addEventListener('click',function(e){
+    e.preventDefault();var t=document.getElementById(a.dataset.id);
+    if(t)window.scrollTo({top:t.offsetTop-72,behavior:'smooth'});
+  });});
+})();
+</script>
+</body>
+</html>
+" style="display:none"></iframe>
+
+    </div>
+  </section>
+</div>
+<script>
+var DOCS = [{"key": "ia", "title": "통합 정보 구조 (IA)", "ver": "V1.3.0"}, {"key": "n1", "title": "N-1 어드민 작가 작업 SB", "ver": "V1.0.0"}, {"key": "n2", "title": "N-2 어드민 위임 관리 SB", "ver": "V1.0.0"}];
+var items = document.querySelectorAll('.navitem');
+var cur = document.getElementById('cur');
+var curKey = DOCS[0].key;
+function show(key){
+  curKey = key;
+  DOCS.forEach(function(d){
+    document.getElementById('fr_'+d.key).style.display = (d.key===key)?'block':'none';
+  });
+  items.forEach(function(a){ a.classList.toggle('on', a.dataset.key===key); });
+  var d = DOCS.find(function(x){return x.key===key;});
+  cur.innerHTML = d.title + ' <span>'+d.ver+'</span>';
+}
+items.forEach(function(a){
+  a.addEventListener('click', function(){ show(a.dataset.key); });
+});
+document.getElementById('openbtn').addEventListener('click', function(){
+  var fr = document.getElementById('fr_'+curKey);
+  var w = window.open('', '_blank');
+  if(w){ w.document.open(); w.document.write(fr.srcdoc); w.document.close(); }
+});
+</script>
+</body>
+</html>
