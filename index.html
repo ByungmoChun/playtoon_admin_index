@@ -12,7 +12,7 @@
   --coral:#FB923C; --coral-soft:#FFEDD5; --coral-d:#9A3412;
   --gold:#FACC15;
   --ink:#1A1417; --ink-2:#544A4D; --ink-3:#8A8084;
-  --line:#E7E2E4; --bg:#FAF8F9; --surf:#FFFFFF; --surf-2:#F6F3F5;
+  --line:#E7E2E4; --line-2:#F1EEEF; --bg:#FAF8F9; --surf:#FFFFFF; --surf-2:#F6F3F5;
   --font:"Pretendard Variable",-apple-system,system-ui,sans-serif;
   --mono:"SFMono-Regular",Consolas,monospace;
 }
@@ -38,7 +38,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-
 .navitem .tt{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3}
 .navitem .vv{font-size:11px;color:var(--ink-3);line-height:1.4}
 .side .grp{margin-top:18px}
-.side .doclink{display:block;font-size:11.5px;color:var(--lav-d);text-decoration:none;padding:6px 12px;font-weight:600}
+.side .doclink{display:block;font-size:11.5px;color:var(--coral-d);text-decoration:none;padding:6px 12px;font-weight:600}
+.side .readme-link{cursor:pointer}
 .side .doclink:hover{text-decoration:underline}
 .view{position:relative;background:var(--bg);min-height:0;display:flex;flex-direction:column}
 .viewbar{height:42px;flex:none;border-bottom:1px solid var(--line);background:var(--surf);display:flex;align-items:center;gap:12px;padding:0 16px}
@@ -49,35 +50,64 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-
 .viewbar .open:hover{background:#FCDDBE}
 .frames{flex:1;position:relative;min-height:0}
 .frame{position:absolute;inset:0;width:100%;height:100%;border:none;background:#fff}
+.modal-ov{position:fixed;inset:0;background:rgba(26,20,23,.5);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto}
+.modal-ov.show{display:flex}
+.modal{background:#fff;max-width:820px;width:100%;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.3);padding:0;overflow:hidden}
+.modal-head{position:sticky;top:0;background:var(--ink);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:12px}
+.modal-head .mt{font-weight:800;font-size:14px}
+.modal-head .sp{flex:1}
+.modal-head .x{cursor:pointer;font-size:18px;color:rgba(255,255,255,.7);background:none;border:none;line-height:1}
+.modal-head .x:hover{color:#fff}
+.modal-body{padding:24px 30px 40px;max-height:calc(100vh - 160px);overflow-y:auto}
+.modal-body h1{font-size:21px;font-weight:800;margin:0 0 6px;letter-spacing:-.02em}
+.modal-body h2{font-size:16px;font-weight:800;margin:24px 0 8px;color:var(--maroon);border-bottom:1px solid var(--line);padding-bottom:6px}
+.modal-body h3{font-size:13.5px;font-weight:800;margin:16px 0 5px;color:var(--coral-d)}
+.modal-body p{font-size:13px;color:var(--ink-2);margin:6px 0;line-height:1.7}
+.modal-body p.muted{color:var(--ink-3);font-size:12px;font-style:italic}
+.modal-body ul{margin:6px 0 6px 18px}
+.modal-body li{font-size:13px;color:var(--ink-2);margin:4px 0;line-height:1.6}
+.modal-body code{font-family:var(--mono);font-size:12px;background:var(--surf-2);padding:1px 5px;border-radius:4px;color:var(--maroon)}
+.modal-body strong{color:var(--ink);font-weight:700}
+.modal-body hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+.modal-body table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.modal-body th{background:var(--surf-2);text-align:left;padding:8px 10px;font-weight:800;font-size:11px;border-bottom:1px solid var(--line)}
+.modal-body td{padding:8px 10px;border-bottom:1px solid var(--line-2);color:var(--ink-2)}
+.modal-body tr:last-child td{border-bottom:none}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="logo">P</div>
-  <div class="ttl">플레이툰 어드민 문서 통합 인덱스<small>IA V1.3.0 · 어드민 작가/위임 SB</small></div>
+  <div class="ttl">플레이툰 어드민 문서 통합 인덱스<small>IA V1.3.0 · 어드민 작가/위임 SB · DB·API(N-5)</small></div>
   <span class="ver">V1.3.0</span>
   <div class="sp"></div>
   <div class="hint">좌측에서 문서를 선택하세요 · 단일 파일(외부 의존 없음)</div>
 </div>
 <div class="body">
   <nav class="side">
-    <h6>어드민 문서 3종</h6>
+    <h6>어드민 · 공통 문서 4종</h6>
     <a class="navitem on" data-key="ia">
       <span class="ix">1</span>
-      <span class="meta"><span class="tt">통합 정보 구조 (IA)</span><span class="vv">V1.3.0 · 작가 도구 통합 IA — 워크스페이스·어드민·에디터 정의서</span></span>
+      <span class="meta"><span class="tt">통합 정보 구조 (IA)</span><span class="vv">V1.3.0 · 작가 도구 통합 IA — 양쪽 인덱스 공통</span></span>
     </a>
 <a class="navitem" data-key="n1">
       <span class="ix">2</span>
-      <span class="meta"><span class="tt">N-1 어드민 작가 작업 SB</span><span class="vv">V1.0.0 · 작품 등록 → 회차 업로드 → 가격 제안 → 검수 제출</span></span>
+      <span class="meta"><span class="tt">N-1 어드민 작가 작업 SB</span><span class="vv">V1.0.0 · 작품 등록 → 업로드 → 가격 제안 → 검수</span></span>
     </a>
 <a class="navitem" data-key="n2">
       <span class="ix">3</span>
       <span class="meta"><span class="tt">N-2 어드민 위임 관리 SB</span><span class="vv">V1.0.0 · 위임 발급·회수·대리 작업 · 6대 원칙</span></span>
     </a>
+<a class="navitem" data-key="n5">
+      <span class="ix">4</span>
+      <span class="meta"><span class="tt">N-5 DB·API 명세</span><span class="vv">V1.3.0 · 데이터 계약 — 가격 2단계·위임·코인 (공통)</span></span>
+    </a>
 
     <div class="grp">
-      <h6>관련 (별도 파일)</h6>
-      <span class="doclink">· N-3a 코인 게이트 (독자 측) — 별도</span>
+      <h6>배포 안내</h6>
+      <a class="doclink readme-link" id="readmeBtn">· 배포 노트 (README) 열기 ↗</a>
+      <h6 style="margin-top:14px">관련 (별도 인덱스)</h6>
+      <a class="doclink" href="https://playtoon-platform-index.vercel.app" target="_blank" rel="noopener">· 플랫폼 문서 인덱스로 이동 ↗</a>
     </div>
   </nav>
   <section class="view">
@@ -2060,32 +2090,622 @@ DELEGATION {
 </body>
 </html>
 " style="display:none"></iframe>
+<iframe class="frame" id="fr_n5" title="N-5 DB·API 명세" srcdoc="<!DOCTYPE html>
+<html lang=&quot;ko&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
+<title>DB·API 명세 V1.3.0 · N-5</title>
+<link href=&quot;https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css&quot; rel=&quot;stylesheet&quot;>
+<style>
+:root{
+  --red:#DC3545; --red-d:#B02A37; --red-soft:#FBE9EB;
+  --maroon:#6B1F1F; --maroon-d:#4E1616;
+  --lav:#A99DE4; --lav-soft:#EEEBFA; --lav-d:#8273C9;
+  --teal:#1D9E75; --teal-soft:#E1F5EE; --teal-d:#0F6E56;
+  --coral:#FB923C; --coral-soft:#FFEDD5; --coral-d:#9A3412;
+  --gold:#FACC15; --gold-d:#A77B00; --gold-soft:#FEF7D6;
+  --blue:#2D6FB8; --blue-soft:#E4EEF8; --blue-d:#1E5288;
+  --ink:#1A1417; --ink-2:#544A4D; --ink-3:#8A8084;
+  --line:#E7E2E4; --line-2:#F1EEEF;
+  --bg:#FAF8F9; --surf:#FFFFFF; --surf-2:#F6F3F5;
+  --ok:#1A7F52; --ok-soft:#E3F3EB; --warn:#C77700; --warn-soft:#FBEFD8;
+  --r-s:6px; --r:10px; --r-l:16px;
+  --sh-s:0 1px 2px rgba(26,20,23,.06);
+  --sh:0 4px 16px rgba(26,20,23,.08);
+  --font:&quot;Pretendard Variable&quot;,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --mono:&quot;SFMono-Regular&quot;,Consolas,&quot;Liberation Mono&quot;,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:&quot;ss01&quot;,&quot;tnum&quot;}
+::selection{background:var(--blue);color:#fff}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line);height:60px;display:flex;align-items:center;gap:16px;padding:0 22px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}
+.brand .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--ink));display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;box-shadow:var(--sh-s)}
+.brand .nm{font-size:15.5px}
+.brand .nm small{display:block;font-size:10.5px;font-weight:600;color:var(--ink-3);letter-spacing:.02em;line-height:1}
+.topbar .ver{margin-left:6px;font-size:11px;font-weight:700;color:var(--blue-d);background:var(--blue-soft);padding:3px 9px;border-radius:999px}
+.topbar .sp{flex:1}
+.topbar .crumb{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.topbar .crumb b{color:var(--ink)}
+
+.wrap{display:grid;grid-template-columns:256px 1fr;min-height:calc(100vh - 60px)}
+.side{border-right:1px solid var(--line);background:var(--surf);padding:20px 14px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+.side h6{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;margin:18px 10px 8px}
+.side h6:first-child{margin-top:0}
+.side a{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:var(--r-s);font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none;transition:.14s;cursor:pointer}
+.side a .n{width:18px;height:18px;border-radius:5px;background:var(--surf-2);color:var(--ink-3);font-size:10px;font-weight:800;display:grid;place-items:center;flex:none}
+.side a:hover{background:var(--blue-soft);color:var(--blue-d)}
+.side a.on{background:var(--ink);color:#fff}
+.side a.on .n{background:rgba(255,255,255,.22);color:#fff}
+.main{padding:34px 40px 90px;max-width:1080px}
+
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-d);background:var(--blue-soft);padding:5px 11px;border-radius:999px;margin-bottom:14px}
+h1.t{font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.2;margin-bottom:10px}
+h1.t .accent{color:var(--blue-d)}
+.lead{font-size:15px;color:var(--ink-2);max-width:64ch;margin-bottom:8px}
+h2.s{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:42px 0 14px;padding-top:18px;display:flex;align-items:center;gap:10px}
+h2.s .bar{width:4px;height:20px;border-radius:2px;background:var(--blue)}
+h3.ss{font-size:15px;font-weight:800;margin:24px 0 9px;color:var(--maroon);font-family:var(--mono)}
+p.tx{font-size:14px;color:var(--ink-2);margin:8px 0;max-width:74ch}
+.section{scroll-margin-top:80px;margin-bottom:8px}
+.divider{height:1px;background:var(--line);margin:40px 0}
+
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--sh-s)}
+.pad{padding:22px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr}}
+
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surf-2);color:var(--ink-2);border:1px solid var(--line)}
+.tag.red{background:var(--red-soft);color:var(--red-d);border-color:transparent}
+.tag.lav{background:var(--lav-soft);color:var(--lav-d);border-color:transparent}
+.tag.teal{background:var(--teal-soft);color:var(--teal-d);border-color:transparent}
+.tag.coral{background:var(--coral-soft);color:var(--coral-d);border-color:transparent}
+.tag.blue{background:var(--blue-soft);color:var(--blue-d);border-color:transparent}
+.tag.gold{background:var(--gold-soft);color:var(--gold-d);border-color:transparent}
+.tag.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.tag.new{background:var(--red);color:#fff;border-color:transparent}
+.tag.mod{background:var(--gold);color:var(--ink);border-color:transparent}
+
+.note{border-left:3px solid var(--blue);background:var(--blue-soft);padding:13px 16px;border-radius:0 var(--r) var(--r) 0;font-size:13px;color:var(--blue-d);margin:14px 0}
+.note b{color:var(--blue-d)}
+.note.warn{border-color:var(--gold);background:var(--gold-soft);color:#6b5200}
+.note.warn b{color:#6b5200}
+.note.red{border-color:var(--red);background:var(--red-soft);color:var(--maroon-d)}
+.note.red b{color:var(--maroon)}
+.note.teal{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-d)}
+.note.teal b{color:var(--teal-d)}
+
+table.tb{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--surf);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:12px 0}
+table.tb th{background:var(--surf-2);text-align:left;padding:10px 12px;font-size:11px;font-weight:800;color:var(--ink-2);letter-spacing:.02em;border-bottom:1px solid var(--line)}
+table.tb td{padding:9px 12px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:top}
+table.tb tr:last-child td{border-bottom:none}
+table.tb code{font-family:var(--mono);font-size:11.5px;background:var(--surf-2);padding:1px 5px;border-radius:4px;color:var(--maroon)}
+table.tb .pk{color:var(--red-d);font-weight:800}
+table.tb .fk{color:var(--blue-d);font-weight:700}
+table.tb .nn{color:var(--ink-3)}
+
+pre.code{background:#16121A;color:#EDE8EA;font-family:var(--mono);font-size:12px;line-height:1.7;padding:18px 20px;border-radius:var(--r);overflow-x:auto;margin:12px 0}
+pre.code .k{color:#C9A4FF}pre.code .s{color:#FFD66B}pre.code .c{color:#7C7480}pre.code .t{color:#6BD6A8}pre.code .n{color:#7FB5FF}
+
+.method{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:5px;color:#fff;margin-right:8px;min-width:54px;text-align:center}
+.method.get{background:var(--teal)}
+.method.post{background:var(--blue)}
+.method.patch{background:var(--coral-d)}
+.method.del{background:var(--red)}
+.ep{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12.5px;padding:10px 13px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surf);margin:7px 0;color:var(--ink)}
+.ep .path{font-weight:600}
+.ep .desc{margin-left:auto;font-family:var(--font);font-size:11.5px;color:var(--ink-3);font-weight:500}
+
+ul.spec{list-style:none;margin:10px 0}
+ul.spec li{position:relative;padding:7px 0 7px 24px;font-size:13.5px;color:var(--ink-2);border-bottom:1px solid var(--line-2)}
+ul.spec li:last-child{border-bottom:none}
+ul.spec li::before{content:&quot;&quot;;position:absolute;left:4px;top:14px;width:7px;height:7px;border-radius:2px;background:var(--blue);transform:rotate(45deg)}
+ul.spec li b{color:var(--ink)}
+
+.erd{background:#16121A;border-radius:var(--r);padding:18px;overflow-x:auto;margin:12px 0}
+.erd pre{font-family:var(--mono);font-size:11.5px;line-height:1.6;color:#C9C2CC;white-space:pre}
+.erd .e{color:#FFD66B;font-weight:700}
+.erd .r{color:#6BD6A8}
+
+footer.ft{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+footer.ft b{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class=&quot;topbar&quot;>
+  <div class=&quot;brand&quot;>
+    <div class=&quot;logo&quot;>DB</div>
+    <div class=&quot;nm&quot;>Playtoon Data Contract<small>DB·API 명세 (N-5)</small></div>
+  </div>
+  <span class=&quot;ver&quot;>V1.3.0</span>
+  <div class=&quot;sp&quot;></div>
+  <div class=&quot;crumb&quot;>통합 IA V1.3.0 · DDL + OpenAPI</div>
+</div>
+<div class=&quot;wrap&quot;>
+  <nav class=&quot;side&quot; id=&quot;nav&quot;></nav>
+  <main class=&quot;main&quot; id=&quot;main&quot;></main>
+</div>
+<script>
+window.SB_NAV = [
+  { group:&quot;개요&quot;, items:[
+    { id:&quot;overview&quot;, n:&quot;0&quot;, label:&quot;문서 개요 · 결정 사항&quot; },
+    { id:&quot;erd&quot;,      n:&quot;E&quot;, label:&quot;V1.3.0 변경 ERD&quot; },
+  ]},
+  { group:&quot;DDL · 신규/변경&quot;, items:[
+    { id:&quot;price&quot;,    n:&quot;1&quot;, label:&quot;가격 2단계 (분리 컬럼)&quot; },
+    { id:&quot;delegation&quot;,n:&quot;2&quot;, label:&quot;DELEGATION 테이블&quot; },
+    { id:&quot;review&quot;,   n:&quot;3&quot;, label:&quot;검수 상태 · Audit Log&quot; },
+    { id:&quot;coin&quot;,     n:&quot;4&quot;, label:&quot;코인·충전·환불 (N-3)&quot; },
+  ]},
+  { group:&quot;API · OpenAPI&quot;, items:[
+    { id:&quot;api-admin&quot;, n:&quot;5&quot;, label:&quot;어드민 운영 API&quot; },
+    { id:&quot;api-deleg&quot;, n:&quot;6&quot;, label:&quot;위임 API&quot; },
+    { id:&quot;api-coin&quot;,  n:&quot;7&quot;, label:&quot;코인·환불 API&quot; },
+  ]},
+  { group:&quot;레퍼런스&quot;, items:[
+    { id:&quot;enum&quot;, n:&quot;N&quot;, label:&quot;Enum · 상태값&quot; },
+    { id:&quot;open&quot;, n:&quot;Q&quot;, label:&quot;미결 · 다음 단계&quot; },
+  ]},
+];
+
+window.SB_BODY = `
+
+<section class=&quot;section&quot; id=&quot;overview&quot;>
+  <span class=&quot;eyebrow&quot;>Data Contract · N-5 · IA V1.3.0</span>
+  <h1 class=&quot;t&quot;>DB · API 명세 <span class=&quot;accent&quot;>V1.3.0</span></h1>
+  <p class=&quot;lead&quot;>N-1~N-4 화면 SB가 전제하는 데이터 계약. 기존 업로드 DB 스키마(19테이블)를 기준으로, V1.3.0 어드민 일원화에서 새로 필요한 가격 2단계·위임·검수·코인 결제 스키마와 어드민 운영 API를 정의한다. 개발 착수의 기준 문서.</p>
+
+  <div class=&quot;grid g3&quot; style=&quot;margin-top:20px&quot;>
+    <div class=&quot;card pad&quot;>
+      <div class=&quot;tag blue&quot;>결정 사항 (확정)</div>
+      <ul class=&quot;spec&quot; style=&quot;margin-top:8px&quot;>
+        <li>가격 = <b>분리 컬럼</b> (proposed/confirmed)</li>
+        <li>위임 = <b>독립 DELEGATION 테이블</b></li>
+        <li>산출 = 단일 HTML (DDL+OpenAPI)</li>
+        <li>DB = PostgreSQL 기준 DDL</li>
+      </ul>
+    </div>
+    <div class=&quot;card pad&quot;>
+      <div class=&quot;tag teal&quot;>기준 스키마 (기존)</div>
+      <ul class=&quot;spec&quot; style=&quot;margin-top:8px&quot;>
+        <li><code>Series · Episodes</code></li>
+        <li><code>Interactive_Elements</code></li>
+        <li><code>Asset_Ledgers · Transaction_History</code></li>
+        <li><code>User_Wallets · Partners · Contracts</code></li>
+      </ul>
+    </div>
+    <div class=&quot;card pad&quot;>
+      <div class=&quot;tag red&quot;>범례</div>
+      <ul class=&quot;spec&quot; style=&quot;margin-top:8px&quot;>
+        <li><span class=&quot;tag new&quot;>NEW</span> V1.3.0 신규</li>
+        <li><span class=&quot;tag mod&quot;>MOD</span> 기존 변경</li>
+        <li>PK = 빨강 · FK = 파랑</li>
+        <li>수치 정책값은 별도(N-3b)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class=&quot;note&quot;><b>이 문서의 위치.</b> N-1(어드민 작가)·N-2(위임)·N-3a/b(코인)·N-4(워크스페이스)가 화면·흐름이라면, N-5는 그것들이 읽고 쓰는 테이블·컬럼·엔드포인트를 확정한다. 화면 SB와 충돌 시 본 문서의 데이터 계약이 우선한다.</div>
+</section>
+
+<section class=&quot;section&quot; id=&quot;erd&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>V1.3.0 변경 ERD</h2>
+  <p class=&quot;tx&quot;>V1.3.0에서 추가·변경되는 핵심 관계만. 회색 테이블은 기존, 강조는 신규/변경.</p>
+  <div class=&quot;erd&quot;><pre><span class=&quot;e&quot;>Series</span> ──1:N── <span class=&quot;e&quot;>Episodes</span> ──1:N── <span class=&quot;e&quot;>Interactive_Elements</span>
+  │                  │ <span class=&quot;r&quot;>+proposed/confirmed_price (MOD)</span>  │ <span class=&quot;r&quot;>+proposed/confirmed_price (MOD)</span>
+  │                  │                          │
+  │                  └──────────┬───────────────┘
+  │                             │
+  │                      <span class=&quot;e&quot;>Review_Logs (NEW)</span> ── 검수 상태·이력
+  │
+  <span class=&quot;e&quot;>Authors</span> ──1:N── <span class=&quot;e&quot;>DELEGATION (NEW)</span> ──N:1── <span class=&quot;e&quot;>TEAM_MEMBERSHIP</span>
+                          │ delegator / delegatee / scope / actions
+                          └── <span class=&quot;e&quot;>Audit_Logs (NEW)</span> ── ISSUE/REVOKE/USE/PRICE_CONFIRM
+
+<span class=&quot;e&quot;>User_Wallets</span> ──1:N── <span class=&quot;e&quot;>Asset_Ledgers</span> ──N:M── <span class=&quot;e&quot;>Transaction_History</span>
+                                              │ ledger_usage_json
+              <span class=&quot;e&quot;>Charge_Products (NEW)</span> ──┐         │
+              <span class=&quot;e&quot;>Refunds (NEW)</span> ───────────┴─────────┘ 역추적</pre></div>
+</section>
+
+<div class=&quot;divider&quot;></div>
+
+<section class=&quot;section&quot; id=&quot;price&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>1. 가격 2단계 (분리 컬럼) <span class=&quot;tag mod&quot; style=&quot;margin-left:6px&quot;>MOD</span></h2>
+  <p class=&quot;tx&quot;>작가 희망가(proposed) → 운영 확정가(confirmed)를 별도 컬럼으로 보존한다. 제안가가 덮어쓰이지 않아 Audit·분쟁 대응이 가능하다. <code>Episodes</code>(본편가)와 <code>Interactive_Elements</code>(게이트가) 둘 다 동일 패턴.</p>
+  <h3 class=&quot;ss&quot;>Episodes (변경)</h3>
+  <pre class=&quot;code&quot;><span class=&quot;k&quot;>ALTER TABLE</span> Episodes
+  <span class=&quot;k&quot;>ADD COLUMN</span> proposed_price   <span class=&quot;t&quot;>INTEGER</span>,           <span class=&quot;c&quot;>-- 작가 희망가 (PT)</span>
+  <span class=&quot;k&quot;>ADD COLUMN</span> confirmed_price  <span class=&quot;t&quot;>INTEGER</span>,           <span class=&quot;c&quot;>-- 운영 확정가 (NULL=미확정)</span>
+  <span class=&quot;k&quot;>ADD COLUMN</span> price_status     <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>12</span>) <span class=&quot;k&quot;>DEFAULT</span> <span class=&quot;s&quot;>'PROPOSED'</span>,
+  <span class=&quot;k&quot;>ADD COLUMN</span> price_confirmed_by <span class=&quot;t&quot;>BIGINT</span> <span class=&quot;k&quot;>REFERENCES</span> Users(id),
+  <span class=&quot;k&quot;>ADD COLUMN</span> price_confirmed_at <span class=&quot;t&quot;>TIMESTAMPTZ</span>;
+<span class=&quot;c&quot;>-- 기존 price_cash 는 confirmed_price 로 마이그레이션 후 deprecated</span>
+<span class=&quot;c&quot;>-- 독자 노출가 = confirmed_price (NULL이면 판매 불가)</span></pre>
+  <h3 class=&quot;ss&quot;>Interactive_Elements (변경)</h3>
+  <pre class=&quot;code&quot;><span class=&quot;k&quot;>ALTER TABLE</span> Interactive_Elements
+  <span class=&quot;k&quot;>ADD COLUMN</span> proposed_price   <span class=&quot;t&quot;>INTEGER</span>,           <span class=&quot;c&quot;>-- 작가 희망가 (코인)</span>
+  <span class=&quot;k&quot;>ADD COLUMN</span> confirmed_price  <span class=&quot;t&quot;>INTEGER</span>,           <span class=&quot;c&quot;>-- 운영 확정가</span>
+  <span class=&quot;k&quot;>ADD COLUMN</span> price_status     <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>12</span>) <span class=&quot;k&quot;>DEFAULT</span> <span class=&quot;s&quot;>'PROPOSED'</span>;
+<span class=&quot;c&quot;>-- element_id(product_id) 는 에디터 발행분, 가격은 어드민에서 부여</span></pre>
+  <table class=&quot;tb&quot;>
+    <tr><th>컬럼</th><th>타입</th><th>의미</th><th>주체</th></tr>
+    <tr><td class=&quot;code&quot;>proposed_price</td><td>INTEGER</td><td>작가 희망가 (제안)</td><td>작가 (N-1)</td></tr>
+    <tr><td class=&quot;code&quot;>confirmed_price</td><td>INTEGER</td><td>운영 확정가 · NULL=미확정</td><td>운영 (N-1 STEP5)</td></tr>
+    <tr><td class=&quot;code&quot;>price_status</td><td>VARCHAR</td><td>PROPOSED / CONFIRMED</td><td>시스템</td></tr>
+    <tr><td class=&quot;code&quot;>price_confirmed_by/at</td><td>BIGINT/TS</td><td>확정자·확정시각</td><td>Audit</td></tr>
+  </table>
+  <div class=&quot;note warn&quot;><b>독자 노출가 규칙.</b> 플랫폼(N-3)은 항상 <code>confirmed_price</code>만 읽는다. <code>confirmed_price IS NULL</code>이면 미확정 → 판매 불가(게이트 비활성). proposed는 어드민 검수 화면에서만 참조용으로 노출.</div>
+  <div class=&quot;note&quot;><b>가격 변경 이력.</b> 운영이 confirmed_price를 수정하면 Audit_Logs에 PRICE_CONFIRM 이벤트(proposed→confirmed, 사유)를 기록한다(섹션 3).</div>
+</section>
+
+<section class=&quot;section&quot; id=&quot;delegation&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>2. DELEGATION 테이블 <span class=&quot;tag new&quot; style=&quot;margin-left:6px&quot;>NEW</span></h2>
+  <p class=&quot;tx&quot;>위임을 독립 테이블로 둔다. 시한·범위·액션·상태를 가진 토큰 모델(N-2 6대 원칙 정합). 발급·사용 모두 어드민.</p>
+  <pre class=&quot;code&quot;><span class=&quot;k&quot;>CREATE TABLE</span> DELEGATION (
+  id              <span class=&quot;t&quot;>BIGSERIAL</span> <span class=&quot;k&quot;>PRIMARY KEY</span>,
+  delegation_code <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>16</span>) <span class=&quot;k&quot;>UNIQUE NOT NULL</span>,   <span class=&quot;c&quot;>-- 'D-2431'</span>
+  delegator_id    <span class=&quot;t&quot;>BIGINT</span> <span class=&quot;k&quot;>NOT NULL REFERENCES</span> Authors(id),  <span class=&quot;c&quot;>-- 발급자 P-2</span>
+  delegatee_id    <span class=&quot;t&quot;>BIGINT</span> <span class=&quot;k&quot;>NOT NULL REFERENCES</span> Users(id),    <span class=&quot;c&quot;>-- 수령자 P-3</span>
+  team_id         <span class=&quot;t&quot;>BIGINT</span> <span class=&quot;k&quot;>NOT NULL REFERENCES</span> Teams(id),
+  scope_type      <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>10</span>) <span class=&quot;k&quot;>NOT NULL</span>,             <span class=&quot;c&quot;>-- 'ALL' | 'SERIES'</span>
+  scope_series_ids <span class=&quot;t&quot;>BIGINT</span>[] ,                          <span class=&quot;c&quot;>-- scope_type=SERIES 일 때</span>
+  actions         <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>32</span>)[] <span class=&quot;k&quot;>NOT NULL</span>,           <span class=&quot;c&quot;>-- P-6 액션 배열</span>
+  starts_at       <span class=&quot;t&quot;>TIMESTAMPTZ</span> <span class=&quot;k&quot;>NOT NULL</span>,
+  expires_at      <span class=&quot;t&quot;>TIMESTAMPTZ</span> <span class=&quot;k&quot;>NOT NULL</span>,             <span class=&quot;c&quot;>-- 최대 365일</span>
+  status          <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>10</span>) <span class=&quot;k&quot;>NOT NULL DEFAULT</span> <span class=&quot;s&quot;>'ACTIVE'</span>, <span class=&quot;c&quot;>-- ACTIVE|EXPIRED|REVOKED</span>
+  upload_mode     <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>12</span>) <span class=&quot;k&quot;>DEFAULT</span> <span class=&quot;s&quot;>'delegated'</span>,  <span class=&quot;c&quot;>-- delegated|cp_master</span>
+  reason          <span class=&quot;t&quot;>TEXT</span>,
+  revoked_by      <span class=&quot;t&quot;>BIGINT REFERENCES</span> Users(id),
+  revoked_at      <span class=&quot;t&quot;>TIMESTAMPTZ</span>,
+  created_at      <span class=&quot;t&quot;>TIMESTAMPTZ</span> <span class=&quot;k&quot;>NOT NULL DEFAULT</span> now()
+);
+<span class=&quot;k&quot;>CREATE INDEX</span> idx_deleg_delegatee <span class=&quot;k&quot;>ON</span> DELEGATION(delegatee_id, status);
+<span class=&quot;k&quot;>CREATE INDEX</span> idx_deleg_expires <span class=&quot;k&quot;>ON</span> DELEGATION(expires_at) <span class=&quot;k&quot;>WHERE</span> status=<span class=&quot;s&quot;>'ACTIVE'</span>;</pre>
+  <table class=&quot;tb&quot;>
+    <tr><th>컬럼</th><th>의미</th><th>원칙</th></tr>
+    <tr><td class=&quot;code&quot;>delegator_id</td><td>발급자 (팀장/CP 마스터)</td><td>P-2</td></tr>
+    <tr><td class=&quot;code&quot;>delegatee_id</td><td>수령자 (같은 팀 멤버)</td><td>P-3</td></tr>
+    <tr><td class=&quot;code&quot;>scope_type · scope_series_ids</td><td>위임 범위 (전체/특정 작품)</td><td>P-6</td></tr>
+    <tr><td class=&quot;code&quot;>actions[]</td><td>submit_review·respond_rejection·schedule_publish·edit_publish_history</td><td>P-6</td></tr>
+    <tr><td class=&quot;code&quot;>expires_at</td><td>만료 (최대 365일)</td><td>P-1</td></tr>
+    <tr><td class=&quot;code&quot;>upload_mode</td><td>delegated / cp_master(무위임)</td><td>D-1</td></tr>
+  </table>
+  <div class=&quot;note red&quot;><b>P-4 Author 불변.</b> DELEGATION은 작업 권한만 부여한다. <code>Series.author_id</code>(=팀장)는 절대 변하지 않으며, 대리 작업자는 업로드 시 <code>Episodes.uploader_id</code>에만 기록된다. author≠uploader.</div>
+</section>
+
+<section class=&quot;section&quot; id=&quot;review&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>3. 검수 상태 · Audit Log <span class=&quot;tag new&quot; style=&quot;margin-left:6px&quot;>NEW</span></h2>
+  <h3 class=&quot;ss&quot;>Episodes 검수 컬럼 (변경)</h3>
+  <pre class=&quot;code&quot;><span class=&quot;k&quot;>ALTER TABLE</span> Episodes
+  <span class=&quot;k&quot;>ADD COLUMN</span> review_status <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>10</span>) <span class=&quot;k&quot;>DEFAULT</span> <span class=&quot;s&quot;>'DRAFT'</span>,  <span class=&quot;c&quot;>-- 5상태</span>
+  <span class=&quot;k&quot;>ADD COLUMN</span> uploader_id   <span class=&quot;t&quot;>BIGINT REFERENCES</span> Users(id), <span class=&quot;c&quot;>-- 대리 작업자(D-3)</span>
+  <span class=&quot;k&quot;>ADD COLUMN</span> submitted_at  <span class=&quot;t&quot;>TIMESTAMPTZ</span>,
+  <span class=&quot;k&quot;>ADD COLUMN</span> reviewed_by   <span class=&quot;t&quot;>BIGINT REFERENCES</span> Users(id);</pre>
+  <h3 class=&quot;ss&quot;>Review_Logs (신규) · 검수 이력</h3>
+  <pre class=&quot;code&quot;><span class=&quot;k&quot;>CREATE TABLE</span> Review_Logs (
+  id           <span class=&quot;t&quot;>BIGSERIAL</span> <span class=&quot;k&quot;>PRIMARY KEY</span>,
+  episode_id   <span class=&quot;t&quot;>BIGINT</span> <span class=&quot;k&quot;>NOT NULL REFERENCES</span> Episodes(id),
+  from_status  <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>10</span>),
+  to_status    <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>10</span>) <span class=&quot;k&quot;>NOT NULL</span>,        <span class=&quot;c&quot;>-- DRAFT→REVIEW→...</span>
+  actor_id     <span class=&quot;t&quot;>BIGINT</span> <span class=&quot;k&quot;>NOT NULL REFERENCES</span> Users(id),
+  reject_reason <span class=&quot;t&quot;>TEXT</span>,
+  created_at   <span class=&quot;t&quot;>TIMESTAMPTZ</span> <span class=&quot;k&quot;>NOT NULL DEFAULT</span> now()
+);</pre>
+  <h3 class=&quot;ss&quot;>Audit_Logs (신규) · 통합 감사</h3>
+  <pre class=&quot;code&quot;><span class=&quot;k&quot;>CREATE TABLE</span> Audit_Logs (
+  id          <span class=&quot;t&quot;>BIGSERIAL</span> <span class=&quot;k&quot;>PRIMARY KEY</span>,
+  event_type  <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>24</span>) <span class=&quot;k&quot;>NOT NULL</span>,   <span class=&quot;c&quot;>-- PRICE_CONFIRM|ISSUE|REVOKE|USE|EXPIRE</span>
+  actor_id    <span class=&quot;t&quot;>BIGINT REFERENCES</span> Users(id),
+  target_type <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>24</span>),            <span class=&quot;c&quot;>-- 'EPISODE'|'ELEMENT'|'DELEGATION'</span>
+  target_id   <span class=&quot;t&quot;>BIGINT</span>,
+  payload     <span class=&quot;t&quot;>JSONB</span>,                  <span class=&quot;c&quot;>-- 이벤트별 상세 (제안→확정 등)</span>
+  created_at  <span class=&quot;t&quot;>TIMESTAMPTZ</span> <span class=&quot;k&quot;>NOT NULL DEFAULT</span> now()
+);
+<span class=&quot;c&quot;>-- PRICE_CONFIRM payload 예: {&quot;proposed&quot;:20,&quot;confirmed&quot;:15,&quot;reason&quot;:&quot;신규작 정책&quot;}</span></pre>
+  <div class=&quot;note&quot;><b>P-5 영구 보존.</b> 위임·가격·검수 이벤트는 Audit_Logs에 누적되며 삭제하지 않는다. 위임 USE 이벤트는 대리 작업 수행 시점·액션·대상을 남긴다.</div>
+</section>
+
+<section class=&quot;section&quot; id=&quot;coin&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>4. 코인·충전·환불 (N-3) <span class=&quot;tag new&quot; style=&quot;margin-left:6px&quot;>NEW</span></h2>
+  <p class=&quot;tx&quot;>N-3a 소비·N-3b 정책이 쓰는 테이블. 수치 정책값은 placeholder, 구조만 확정.</p>
+  <h3 class=&quot;ss&quot;>Charge_Products (신규) · 충전 상품</h3>
+  <pre class=&quot;code&quot;><span class=&quot;k&quot;>CREATE TABLE</span> Charge_Products (
+  id          <span class=&quot;t&quot;>BIGSERIAL</span> <span class=&quot;k&quot;>PRIMARY KEY</span>,
+  platform    <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>8</span>) <span class=&quot;k&quot;>NOT NULL</span>,    <span class=&quot;c&quot;>-- WEB|IOS|AND (웹/앱 가격차)</span>
+  coin_amount <span class=&quot;t&quot;>INTEGER</span> <span class=&quot;k&quot;>NOT NULL</span>,        <span class=&quot;c&quot;>-- 지급 코인(유료캐시)</span>
+  bonus_coin  <span class=&quot;t&quot;>INTEGER</span> <span class=&quot;k&quot;>DEFAULT</span> <span class=&quot;n&quot;>0</span>,        <span class=&quot;c&quot;>-- 보너스(무료포인트)</span>
+  price_krw   <span class=&quot;t&quot;>INTEGER</span> <span class=&quot;k&quot;>NOT NULL</span>,        <span class=&quot;c&quot;>-- VAT 포함 최종가</span>
+  is_active   <span class=&quot;t&quot;>BOOLEAN</span> <span class=&quot;k&quot;>DEFAULT</span> true
+);</pre>
+  <h3 class=&quot;ss&quot;>Transaction_History (변경) · 차감 기록</h3>
+  <pre class=&quot;code&quot;><span class=&quot;k&quot;>ALTER TABLE</span> Transaction_History
+  <span class=&quot;k&quot;>ADD COLUMN</span> pay_channel    <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>16</span>),    <span class=&quot;c&quot;>-- CARD|MOBILE|EASY|IAP</span>
+  <span class=&quot;k&quot;>ADD COLUMN</span> ledger_usage_json <span class=&quot;t&quot;>JSONB</span>;     <span class=&quot;c&quot;>-- 원장별 차감 net/vat/fee</span>
+<span class=&quot;c&quot;>-- [{ledger_id, type:COUPON|BONUS_POINT|PAID_CASH, used, net, vat, fee}]</span></pre>
+  <h3 class=&quot;ss&quot;>Refunds (신규) · 환불</h3>
+  <pre class=&quot;code&quot;><span class=&quot;k&quot;>CREATE TABLE</span> Refunds (
+  id            <span class=&quot;t&quot;>BIGSERIAL</span> <span class=&quot;k&quot;>PRIMARY KEY</span>,
+  tx_id         <span class=&quot;t&quot;>BIGINT</span> <span class=&quot;k&quot;>NOT NULL REFERENCES</span> Transaction_History(id),
+  refund_type   <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>16</span>) <span class=&quot;k&quot;>NOT NULL</span>,   <span class=&quot;c&quot;>-- UNUSED|MINOR|ERROR (해금전/미성년/오류)</span>
+  refund_paid   <span class=&quot;t&quot;>INTEGER</span> <span class=&quot;k&quot;>NOT NULL</span>,        <span class=&quot;c&quot;>-- 환급 유료분(net+vat)</span>
+  bonus_clawback <span class=&quot;t&quot;>INTEGER</span> <span class=&quot;k&quot;>DEFAULT</span> <span class=&quot;n&quot;>0</span>,       <span class=&quot;c&quot;>-- 보너스 회수</span>
+  status        <span class=&quot;t&quot;>VARCHAR</span>(<span class=&quot;n&quot;>12</span>) <span class=&quot;k&quot;>DEFAULT</span> <span class=&quot;s&quot;>'REQUESTED'</span>,
+  reason        <span class=&quot;t&quot;>TEXT</span>,
+  created_at    <span class=&quot;t&quot;>TIMESTAMPTZ</span> <span class=&quot;k&quot;>NOT NULL DEFAULT</span> now()
+);</pre>
+  <div class=&quot;note warn&quot;><b>환불 역추적.</b> Refunds는 <code>Transaction_History.ledger_usage_json</code>을 역추적해 PAID_CASH 부분만 환급한다(N-3b STEP5). 해금 후 일반 환불은 제한, 미성년 무동의(refund_type=MINOR)는 해금 무관 환급.</div>
+</section>
+
+<div class=&quot;divider&quot;></div>
+
+<section class=&quot;section&quot; id=&quot;api-admin&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>5. 어드민 운영 API</h2>
+  <p class=&quot;tx&quot;>N-1 작가 작업 흐름의 엔드포인트. role 분기는 인증 토큰의 AUTHOR.role로 처리.</p>
+  <h3 class=&quot;ss&quot;>작품·회차·가격</h3>
+  <div class=&quot;ep&quot;><span class=&quot;method post&quot;>POST</span><span class=&quot;path&quot;>/admin/series</span><span class=&quot;desc&quot;>작품 등록 (author 고정)</span></div>
+  <div class=&quot;ep&quot;><span class=&quot;method post&quot;>POST</span><span class=&quot;path&quot;>/admin/series/{id}/episodes</span><span class=&quot;desc&quot;>회차 업로드 + 본편 희망가</span></div>
+  <div class=&quot;ep&quot;><span class=&quot;method patch&quot;>PATCH</span><span class=&quot;path&quot;>/admin/episodes/{id}/price</span><span class=&quot;desc&quot;>희망가 제안 (proposed)</span></div>
+  <div class=&quot;ep&quot;><span class=&quot;method patch&quot;>PATCH</span><span class=&quot;path&quot;>/admin/elements/{id}/price</span><span class=&quot;desc&quot;>게이트 희망가 제안</span></div>
+  <h3 class=&quot;ss&quot;>검수·가격 확정 (운영 role)</h3>
+  <div class=&quot;ep&quot;><span class=&quot;method post&quot;>POST</span><span class=&quot;path&quot;>/admin/episodes/{id}/submit</span><span class=&quot;desc&quot;>검수 제출 → REVIEW</span></div>
+  <div class=&quot;ep&quot;><span class=&quot;method patch&quot;>PATCH</span><span class=&quot;path&quot;>/admin/review/{id}/confirm-price</span><span class=&quot;desc&quot;>운영 가격 확정 (confirmed)</span></div>
+  <div class=&quot;ep&quot;><span class=&quot;method patch&quot;>PATCH</span><span class=&quot;path&quot;>/admin/review/{id}/status</span><span class=&quot;desc&quot;>승인/반려/보류</span></div>
+  <pre class=&quot;code&quot;><span class=&quot;c&quot;>// POST /admin/series/{id}/episodes — 요청</span>
+{
+  <span class=&quot;n&quot;>&quot;chapter_no&quot;</span>: <span class=&quot;n&quot;>1</span>, <span class=&quot;n&quot;>&quot;sub_title&quot;</span>: <span class=&quot;s&quot;>&quot;빗속의 첫 만남&quot;</span>,
+  <span class=&quot;n&quot;>&quot;proposed_price&quot;</span>: <span class=&quot;n&quot;>300</span>,        <span class=&quot;c&quot;>// 본편 희망가</span>
+  <span class=&quot;n&quot;>&quot;free_release_at&quot;</span>: <span class=&quot;s&quot;>&quot;2026-07-15&quot;</span>,
+  <span class=&quot;n&quot;>&quot;x_delegation_id&quot;</span>: <span class=&quot;s&quot;>&quot;D-2431&quot;</span>     <span class=&quot;c&quot;>// 대리 작업 시 (선택)</span>
+}
+<span class=&quot;c&quot;>// 서버: verify_delegation_permission(x_delegation_id, 'submit_review')</span>
+<span class=&quot;c&quot;>// author_id = 팀장 고정, uploader_id = 토큰의 사용자</span></pre>
+</section>
+
+<section class=&quot;section&quot; id=&quot;api-deleg&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>6. 위임 API</h2>
+  <div class=&quot;ep&quot;><span class=&quot;method post&quot;>POST</span><span class=&quot;path&quot;>/admin/delegations</span><span class=&quot;desc&quot;>위임 발급</span></div>
+  <div class=&quot;ep&quot;><span class=&quot;method get&quot;>GET</span><span class=&quot;path&quot;>/admin/delegations</span><span class=&quot;desc&quot;>발급 목록 (발급자 기준)</span></div>
+  <div class=&quot;ep&quot;><span class=&quot;method get&quot;>GET</span><span class=&quot;path&quot;>/admin/delegations/received</span><span class=&quot;desc&quot;>수령 목록 (대리 작업 탭)</span></div>
+  <div class=&quot;ep&quot;><span class=&quot;method patch&quot;>PATCH</span><span class=&quot;path&quot;>/admin/delegations/{id}/extend</span><span class=&quot;desc&quot;>연장 (≤365일)</span></div>
+  <div class=&quot;ep&quot;><span class=&quot;method post&quot;>POST</span><span class=&quot;path&quot;>/admin/delegations/{id}/revoke</span><span class=&quot;desc&quot;>회수 (즉시 무효+알림)</span></div>
+  <pre class=&quot;code&quot;><span class=&quot;c&quot;>// POST /admin/delegations — 요청</span>
+{
+  <span class=&quot;n&quot;>&quot;delegatee_id&quot;</span>: <span class=&quot;n&quot;>5012</span>,
+  <span class=&quot;n&quot;>&quot;scope_type&quot;</span>: <span class=&quot;s&quot;>&quot;SERIES&quot;</span>, <span class=&quot;n&quot;>&quot;scope_series_ids&quot;</span>: [<span class=&quot;n&quot;>1024</span>],
+  <span class=&quot;n&quot;>&quot;actions&quot;</span>: [<span class=&quot;s&quot;>&quot;submit_review&quot;</span>, <span class=&quot;s&quot;>&quot;respond_rejection&quot;</span>],
+  <span class=&quot;n&quot;>&quot;starts_at&quot;</span>: <span class=&quot;s&quot;>&quot;2026-06-10&quot;</span>, <span class=&quot;n&quot;>&quot;expires_at&quot;</span>: <span class=&quot;s&quot;>&quot;2026-07-10&quot;</span>,
+  <span class=&quot;n&quot;>&quot;reason&quot;</span>: <span class=&quot;s&quot;>&quot;7월 첫째 주 출장&quot;</span>
+}
+<span class=&quot;c&quot;>// 검증: delegator=팀장/CP master, delegatee=같은 팀 active</span></pre>
+  <div class=&quot;note&quot;><b>verify_delegation_permission().</b> 모든 대리 작업 요청은 헤더 <code>X-Delegation-Id</code>를 싣고, 백엔드가 (1)status=ACTIVE (2)expires_at 미경과 (3)scope 일치 (4)action 포함을 검증한다. 하나라도 실패 시 403.</div>
+</section>
+
+<section class=&quot;section&quot; id=&quot;api-coin&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>7. 코인·환불 API (N-3)</h2>
+  <div class=&quot;ep&quot;><span class=&quot;method get&quot;>GET</span><span class=&quot;path&quot;>/wallet</span><span class=&quot;desc&quot;>잔액 (캐시/포인트/쿠폰)</span></div>
+  <div class=&quot;ep&quot;><span class=&quot;method get&quot;>GET</span><span class=&quot;path&quot;>/charge/products</span><span class=&quot;desc&quot;>충전 상품 (platform별)</span></div>
+  <div class=&quot;ep&quot;><span class=&quot;method post&quot;>POST</span><span class=&quot;path&quot;>/charge</span><span class=&quot;desc&quot;>충전 (원장 생성·VAT 분리)</span></div>
+  <div class=&quot;ep&quot;><span class=&quot;method post&quot;>POST</span><span class=&quot;path&quot;>/elements/{id}/unlock</span><span class=&quot;desc&quot;>게이트 해금 (차감)</span></div>
+  <div class=&quot;ep&quot;><span class=&quot;method get&quot;>GET</span><span class=&quot;path&quot;>/transactions</span><span class=&quot;desc&quot;>구매 내역 (가계부형)</span></div>
+  <div class=&quot;ep&quot;><span class=&quot;method post&quot;>POST</span><span class=&quot;path&quot;>/refunds</span><span class=&quot;desc&quot;>환불 신청 (역추적)</span></div>
+  <pre class=&quot;code&quot;><span class=&quot;c&quot;>// POST /elements/{id}/unlock — 차감 (우선순위: 쿠폰→포인트→캐시)</span>
+<span class=&quot;c&quot;>// 응답</span>
+{
+  <span class=&quot;n&quot;>&quot;unlocked&quot;</span>: true,
+  <span class=&quot;n&quot;>&quot;ledger_usage&quot;</span>: [
+    {<span class=&quot;n&quot;>&quot;type&quot;</span>:<span class=&quot;s&quot;>&quot;COUPON&quot;</span>,<span class=&quot;n&quot;>&quot;used&quot;</span>:<span class=&quot;n&quot;>5</span>},
+    {<span class=&quot;n&quot;>&quot;type&quot;</span>:<span class=&quot;s&quot;>&quot;PAID_CASH&quot;</span>,<span class=&quot;n&quot;>&quot;used&quot;</span>:<span class=&quot;n&quot;>10</span>,<span class=&quot;n&quot;>&quot;net&quot;</span>:<span class=&quot;n&quot;>9</span>,<span class=&quot;n&quot;>&quot;vat&quot;</span>:<span class=&quot;n&quot;>1</span>}
+  ],
+  <span class=&quot;n&quot;>&quot;wallet_after&quot;</span>: { <span class=&quot;n&quot;>&quot;paid_cash&quot;</span>:<span class=&quot;n&quot;>90</span>, <span class=&quot;n&quot;>&quot;bonus_point&quot;</span>:<span class=&quot;n&quot;>0</span>, <span class=&quot;n&quot;>&quot;coupon&quot;</span>:<span class=&quot;n&quot;>0</span> }
+}</pre>
+  <div class=&quot;note teal&quot;><b>해금가 = confirmed_price.</b> unlock은 <code>Interactive_Elements.confirmed_price</code>를 차감 기준으로 쓴다. confirmed가 NULL이면 422(미확정 상품). proposed는 절대 결제에 쓰지 않는다.</div>
+</section>
+
+<div class=&quot;divider&quot;></div>
+
+<section class=&quot;section&quot; id=&quot;enum&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>Enum · 상태값</h2>
+  <table class=&quot;tb&quot;>
+    <tr><th>대상</th><th>값</th></tr>
+    <tr><td>price_status</td><td><code>PROPOSED</code> · <code>CONFIRMED</code></td></tr>
+    <tr><td>review_status</td><td><code>DRAFT</code> · <code>REVIEW</code> · <code>REJECT</code> · <code>HOLD</code> · <code>APPROVE</code> · <code>PUBLISH</code></td></tr>
+    <tr><td>delegation.status</td><td><code>ACTIVE</code> · <code>EXPIRED</code> · <code>REVOKED</code></td></tr>
+    <tr><td>delegation.actions</td><td><code>submit_review</code> · <code>respond_rejection</code> · <code>schedule_publish</code> · <code>edit_publish_history</code></td></tr>
+    <tr><td>upload_mode</td><td><code>delegated</code> · <code>cp_master</code></td></tr>
+    <tr><td>asset ledger type</td><td><code>COUPON</code> · <code>BONUS_POINT</code> · <code>PAID_CASH</code></td></tr>
+    <tr><td>pay_channel</td><td><code>CARD</code> · <code>MOBILE</code> · <code>EASY</code> · <code>IAP</code></td></tr>
+    <tr><td>refund_type</td><td><code>UNUSED</code> · <code>MINOR</code> · <code>ERROR</code></td></tr>
+    <tr><td>charge platform</td><td><code>WEB</code> · <code>IOS</code> · <code>AND</code></td></tr>
+    <tr><td>audit event_type</td><td><code>PRICE_CONFIRM</code> · <code>ISSUE</code> · <code>EXTEND</code> · <code>REVOKE</code> · <code>EXPIRE</code> · <code>USE</code></td></tr>
+  </table>
+</section>
+
+<section class=&quot;section&quot; id=&quot;open&quot;>
+  <h2 class=&quot;s&quot;><span class=&quot;bar&quot;></span>미결 · 다음 단계</h2>
+  <table class=&quot;tb&quot;>
+    <tr><th style=&quot;width:30%&quot;>항목</th><th>내용</th><th style=&quot;width:16%&quot;>유형</th></tr>
+    <tr><td>기존 price_cash 마이그레이션</td><td>단일 price_cash → confirmed_price 이관 스크립트·deprecated 시점</td><td><span class=&quot;tag mar&quot;>마이그레이션</span></td></tr>
+    <tr><td>Teams/TEAM_MEMBERSHIP 정합</td><td>워크스페이스(N-4)의 팀 모델과 DELEGATION FK 정합 확인</td><td><span class=&quot;tag blue&quot;>정합</span></td></tr>
+    <tr><td>충전 상품 수치</td><td>coin_amount·bonus·price_krw 실값 (N-3b placeholder)</td><td><span class=&quot;tag gold&quot;>사업</span></td></tr>
+    <tr><td>다중 위임 충돌</td><td>같은 작품·복수 수령자 DELEGATION 동시 ACTIVE 처리</td><td><span class=&quot;tag mar&quot;>정책</span></td></tr>
+    <tr><td>인증·role 토큰 스펙</td><td>AUTHOR.role 분기·SSO 토큰 클레임 (IA E-2)</td><td><span class=&quot;tag blue&quot;>인증</span></td></tr>
+  </table>
+  <div class=&quot;note&quot;><b>다음 작업.</b> 플랫폼 인덱스 통합(N-3a·N-3b + IA)으로 독자/플랫폼 측 문서를 묶으면, 어드민 인덱스와 함께 양대 인덱스 체계가 완성된다. N-1~N-5로 화면·데이터 계약이 모두 정합됐다.</div>
+</section>
+
+<footer class=&quot;ft&quot;>
+  <b>DB·API 명세 V1.3.0 · N-5</b> · Playtoon Data Contract · PostgreSQL DDL + OpenAPI · 가격 2단계(분리 컬럼) · 독립 DELEGATION · 검수/Audit · 코인/충전/환불(N-3) · author≠uploader(P-4) · 화면 SB(N-1~N-4)의 데이터 계약
+</footer>
+`;
+
+(function(){
+  var nav=document.getElementById('nav'), main=document.getElementById('main');
+  (window.SB_NAV||[]).forEach(function(g){
+    var h=document.createElement('h6');h.textContent=g.group;nav.appendChild(h);
+    g.items.forEach(function(it){
+      var a=document.createElement('a');a.href='#'+it.id;a.dataset.id=it.id;
+      a.innerHTML='<span class=&quot;n&quot;>'+it.n+'</span>'+it.label;
+      nav.appendChild(a);
+    });
+  });
+  main.innerHTML=window.SB_BODY||'';
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var secs=links.map(function(a){return document.getElementById(a.dataset.id);}).filter(Boolean);
+  function spy(){
+    var y=window.scrollY+120,cur=secs[0];
+    secs.forEach(function(s){if(s&amp;&amp;s.offsetTop<=y)cur=s;});
+    links.forEach(function(a){a.classList.toggle('on',cur&amp;&amp;a.dataset.id===cur.id);});
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
+  links.forEach(function(a){a.addEventListener('click',function(e){
+    e.preventDefault();var t=document.getElementById(a.dataset.id);
+    if(t)window.scrollTo({top:t.offsetTop-72,behavior:'smooth'});
+  });});
+})();
+</script>
+</body>
+</html>
+" style="display:none"></iframe>
 
     </div>
   </section>
 </div>
+<div class="modal-ov" id="readmeModal">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="mt">배포 노트 (README) · 어드민 인덱스 V1.3.0</span>
+      <span class="sp"></span>
+      <button class="x" id="readmeClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body"><h1>플레이툰 어드민 문서 통합 인덱스 — 배포 노트</h1>
+
+<p><strong>대상 파일:</strong> <code>playtoon_admin_index_v1.3.0.html</code></p>
+<p><strong>버전:</strong> V1.3.0 · 2026-06-10</p>
+<p><strong>수신:</strong> 개발TF</p>
+<p><strong>작성:</strong> 기획 (Playtoon)</p>
+
+<hr>
+
+<h2>1. 이 파일이 무엇인가</h2>
+
+<p>어드민(<code>admin.playtoon.io</code>) 측 설계 문서 <strong>3종을 한 파일에서 탐색</strong>하는 통합 인덱스입니다.</p>
+
+<ul><li><strong>단일 HTML.</strong> 이 파일 하나만 열면 됩니다. 외부 의존(다른 HTML·JS·CDN 문서)이 없어, 같은 폴더에 다른 파일을 둘 필요가 없습니다.</li>
+<li>좌측 사이드바에서 문서를 선택하면 우측 뷰어에 표시되고, 각 문서는 "↗ 새 탭에서 열기"로 전체 화면 확인이 가능합니다.</li>
+<li>브라우저로 바로 열면 됩니다(서버 불필요).</li>
+</ul>
+<hr>
+
+<h2>2. 담긴 문서 4종</h2>
+
+<h3>① 통합 정보구조 IA — V1.3.0</h3>
+<p>작가 도구 전체(워크스페이스·어드민·에디터)의 정보구조를 정의하는 <strong>최상위 문서</strong>입니다.</p>
+
+<ul><li><strong>핵심 결정:</strong> 작가의 모든 운영 작업(작품 등록·업로드·가격·검수·정산·위임 발급)을 <strong>어드민 한 곳으로 일원화</strong>.</li>
+<li>워크스페이스 = "만들기 위한 도구"(제작 환경·팀 협업), 어드민 = "운영하기 위한 도구".</li>
+<li>어드민 로그인 시 계정 role(운영 / 개인 author / CP author / CP accounting / CP master)로 화면 자동 분기.</li>
+</ul>
+<h3>② N-1 어드민 작가 작업 SB — V1.0.0</h3>
+<p>작가가 어드민에서 작품을 운영하는 화면 흐름.</p>
+
+<ul><li>6단계: 작품 등록 → 회차 업로드 → 가격 제안 → 검수 제출 → (운영) 가격 조정 → 예약·정산.</li>
+<li><strong>가격 2단계 모델:</strong> 작가가 희망가를 제안하면 "제안값"으로 기록되고, 검수 단계에서 운영이 최종 조정·확정. 변경 시 제안가→확정가 이력이 Audit Log에 남음.</li>
+</ul>
+<h3>③ N-2 어드민 위임 관리 SB — V1.0.0</h3>
+<p>팀장/CP 마스터가 팀원에게 발행 권한을 위임하고, 팀원이 대리 작업하는 흐름.</p>
+
+<ul><li>위임 발급(5단계 모달) · 목록 · 회수(4단계) · 수령자 측 UI · CP 마스터 무위임 토글.</li>
+<li>6대 원칙(P-1~P-6), Author 불변(P-4), 대리 작업 외부 비공개(D-3).</li>
+</ul>
+<h3>④ N-5 DB·API 명세 — V1.3.0</h3>
+<p>위 화면 문서들이 읽고 쓰는 데이터 계약(PostgreSQL DDL + OpenAPI). 어드민·플랫폼 공통 문서.</p>
+
+<ul><li><strong>가격 2단계 = 분리 컬럼:</strong> <code>proposed_price</code>(작가 희망가) / <code>confirmed_price</code>(운영 확정가). 독자 노출가는 <code>confirmed_price</code>만, NULL이면 판매 불가.</li>
+<li><strong>위임 = 독립 DELEGATION 테이블:</strong> delegator/delegatee/scope/actions[]/expires_at/status 토큰 모델.</li>
+<li>검수 상태·Audit Log, 코인·충전·환불(Charge_Products·Refunds·ledger_usage_json), 어드민/위임/코인 API.</li>
+</ul>
+<hr>
+
+<h2>3. 개발자가 먼저 알아야 할 정합 포인트</h2>
+
+<ul><li><strong>가격 = 운영 확정값.</strong> 작가 입력은 제안일 뿐, 최종 확정은 운영이 검수 중에 수행. 본편 가격·게이트 가격 모두 동일 모델.</li>
+<li><strong><code>product_id</code>가 계약 키.</strong> 에디터가 게이트를 심으면 가격 없이 <code>product_id</code>를 발행하고, 이 키가 에디터·어드민·정산을 잇습니다.</li>
+<li><strong>위임은 토큰형 권한.</strong> 시한·범위가 있고, 발급·사용 모두 어드민에서 완결. N-1의 검수 제출 권한 검증(<code>verify_delegation_permission()</code>)이 N-2 위임 토큰과 맞물립니다.</li>
+<li><strong>Author ≠ Uploader.</strong> 작품 author는 팀장 고정(불변), 실제 작업자는 uploader로 분리 기록. 외부(독자)에는 author만 노출(D-3).</li>
+</ul>
+<hr>
+
+<h2>4. 버전 맥락 (중요)</h2>
+
+<ul><li><strong>V1.2.1은 배포되지 않은 내부안입니다.</strong> 내부 검토·회의를 거쳐 V1.3.0으로 갱신되었으므로, 개발TF에는 <strong>V1.3.0이 첫 배포본</strong>입니다.</li>
+<li>IA 본문은 V1.3.0 기준으로 완결되어 있어 <strong>이전 버전을 참조할 필요가 없습니다.</strong> (V1.2.0/V1.2.1 변경 맥락은 IA 부록 A에만 기록 — 구현에 불필요)</li>
+</ul>
+<hr>
+
+<h2>5. 이 인덱스의 범위와 한계</h2>
+
+<ul><li><strong>어드민 측 + 공통 데이터 계약(N-5)</strong>이 묶여 있습니다. 코인 게이트(N-3a 소비/구매 흐름, N-3b 정책·환불·미성년)는 <strong>독자/플랫폼 측</strong>이라 별도 "플랫폼 인덱스"(<code>playtoon_platform_index_v1.3.0.html</code>)에 묶여 있습니다. IA·N-5는 양쪽 인덱스에 공통으로 들어갑니다.</li>
+<li>본 인덱스는 <strong>화면·흐름·정책 설계서 + 데이터 계약(N-5)</strong>을 포함합니다. 구현 착수에 필요한 DDL·API는 N-5에 정의되어 있습니다.</li>
+</ul>
+<hr>
+
+<h2>6. 이후 남은 작업</h2>
+
+<table><tr><th>#</th><th>작업</th><th>측</th><th>상태</th></tr><tr><td>N-3a</td><td>코인 게이트 독자 측 소비/구매 흐름</td><td>플랫폼</td><td>완료 (별도 파일)</td></tr><tr><td>N-3b</td><td>코인 게이트 정책·환불·미성년</td><td>플랫폼</td><td>완료 (별도 파일)</td></tr><tr><td>N-4</td><td>워크스페이스 화면 SB (제작환경·팀협업)</td><td>워크스페이스</td><td>완료 (별도 파일)</td></tr><tr><td>N-5</td><td>DB·API 명세 V1.3.0</td><td>공통</td><td>완료 (본 인덱스 포함)</td></tr><tr><td>—</td><td>플랫폼 인덱스 통합 (IA·N-3a·N-3b·N-5)</td><td>플랫폼</td><td>완료 (별도 파일)</td></tr></table>
+
+<h3>N-5에서 확정된 핵심 결정</h3>
+
+<ul><li><strong><code>price_cash</code> 제안/확정 스키마:</strong> 분리 컬럼 확정 — <code>proposed_price</code> / <code>confirmed_price</code> / <code>price_status</code>. (N-5)</li>
+<li><strong>DELEGATION 테이블:</strong> 독립 테이블 확정 — 토큰 필드(delegator/delegatee/scope/actions/기간/status) + <code>verify_delegation_permission()</code> 검증. (N-5)</li>
+<li>어드민 운영 엔드포인트(작품·회차·검수·가격 확정·위임) 및 코인·환불 API는 N-5에 명세됨.</li>
+</ul>
+<hr>
+
+<h2>7. 함께 보면 좋은 참고</h2>
+
+<ul><li>위임 액션 코드(P-6): <code>submit_review</code>(필수) · <code>respond_rejection</code> · <code>schedule_publish</code> · <code>edit_publish_history</code></li>
+<li>검수 5상태: DRAFT → REVIEW → (REJECT / HOLD) → APPROVE → PUBLISH</li>
+<li>권한 3레이어: L1 메이커 협업(워크스페이스) · L2 위임(어드민) · L3 AUTHOR 역할(어드민 분기 기준)</li>
+</ul>
+<hr>
+
+<p class="muted">문의: 기획 담당. 화면/흐름/정책 관련 질문은 각 SB 문서 내 표와 주석을 우선 참고.</p>
+</div>
+  </div>
+</div>
 <script>
-var DOCS = [{"key": "ia", "title": "통합 정보 구조 (IA)", "ver": "V1.3.0"}, {"key": "n1", "title": "N-1 어드민 작가 작업 SB", "ver": "V1.0.0"}, {"key": "n2", "title": "N-2 어드민 위임 관리 SB", "ver": "V1.0.0"}];
+var DOCS = [{"key": "ia", "title": "통합 정보 구조 (IA)", "ver": "V1.3.0"}, {"key": "n1", "title": "N-1 어드민 작가 작업 SB", "ver": "V1.0.0"}, {"key": "n2", "title": "N-2 어드민 위임 관리 SB", "ver": "V1.0.0"}, {"key": "n5", "title": "N-5 DB·API 명세", "ver": "V1.3.0"}];
 var items = document.querySelectorAll('.navitem');
 var cur = document.getElementById('cur');
 var curKey = DOCS[0].key;
 function show(key){
   curKey = key;
-  DOCS.forEach(function(d){
-    document.getElementById('fr_'+d.key).style.display = (d.key===key)?'block':'none';
-  });
+  DOCS.forEach(function(d){ document.getElementById('fr_'+d.key).style.display=(d.key===key)?'block':'none'; });
   items.forEach(function(a){ a.classList.toggle('on', a.dataset.key===key); });
   var d = DOCS.find(function(x){return x.key===key;});
   cur.innerHTML = d.title + ' <span>'+d.ver+'</span>';
 }
-items.forEach(function(a){
-  a.addEventListener('click', function(){ show(a.dataset.key); });
-});
+items.forEach(function(a){ a.addEventListener('click', function(){ show(a.dataset.key); }); });
 document.getElementById('openbtn').addEventListener('click', function(){
   var fr = document.getElementById('fr_'+curKey);
   var w = window.open('', '_blank');
   if(w){ w.document.open(); w.document.write(fr.srcdoc); w.document.close(); }
 });
+(function(){
+  var btn=document.getElementById('readmeBtn'), modal=document.getElementById('readmeModal'), close=document.getElementById('readmeClose');
+  if(btn&&modal){
+    btn.addEventListener('click',function(){modal.classList.add('show');});
+    close.addEventListener('click',function(){modal.classList.remove('show');});
+    modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('show');});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')modal.classList.remove('show');});
+  }
+})();
 </script>
 </body>
 </html>
